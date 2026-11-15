@@ -59,64 +59,25 @@ ESA的服务相较于CDN来说，更考验各位站长的钱包厚度，因为ES
       </tags>
   </entry>
   <entry>
-    <title>STP教程之display stp命令详解</title>
-    <url>/post/0000000021/</url>
-    <content><![CDATA[命令执行结果假设我们执行display stp命令假设得到如下数据：
-[sw1]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-ccde-02e8Config Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 20000CIST RegRoot/IRPC   :32768.4c1f-ccde-02e8 / 0CIST RootPortId     :128.2BPDU-Protection     :DisabledTC or TCN received  :12TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:2m:12sNumber of TC        :7Last TC occurred    :GigabitEthernet0/0/2----[Port1(GigabitEthernet0/0/1)][DISCARDING]---- Port Protocol       :Enabled Port Role           :Alternate Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc38-0f51 / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :7 BPDU Sent           :3                       TCN: 0, Config: 0, RST: 0, MST: 3 BPDU Received       :438                       TCN: 0, Config: 0, RST: 0, MST: 438----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Root Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :5 BPDU Sent           :4                       TCN: 0, Config: 0, RST: 0, MST: 4 BPDU Received       :440                       TCN: 0, Config: 0, RST: 0, MST: 440                                              [sw3]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-cc2b-47baConfig Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 0CIST RegRoot/IRPC   :32768.4c1f-cc2b-47ba / 0CIST RootPortId     :0.0BPDU-Protection     :DisabledTC or TCN received  :4TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:4m:52sNumber of TC        :7Last TC occurred    :GigabitEthernet0/0/1----[Port1(GigabitEthernet0/0/1)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :1 TC or TCN received  :0 BPDU Sent           :132                       TCN: 0, Config: 0, RST: 0, MST: 132 BPDU Received       :1                       TCN: 0, Config: 0, RST: 0, MST: 1----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.2 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :0 BPDU Sent           :226                       TCN: 0, Config: 0, RST: 0, MST: 226 BPDU Received       :1                       TCN: 0, Config: 0, RST: 0, MST: 1          &lt;sw2&gt;system-viewEnter system view, return user view with Ctrl+Z.[sw2]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-cc38-0f51Config Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 20000CIST RegRoot/IRPC   :32768.4c1f-cc38-0f51 / 0CIST RootPortId     :128.2BPDU-Protection     :DisabledTC or TCN received  :9TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:0m:3sNumber of TC        :8Last TC occurred    :GigabitEthernet0/0/2----[Port1(GigabitEthernet0/0/1)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc38-0f51 / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :9 TC or TCN received  :2 BPDU Sent           :545                       TCN: 0, Config: 0, RST: 0, MST: 545 BPDU Received       :3                       TCN: 0, Config: 0, RST: 0, MST: 3----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Root Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.2 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :7 BPDU Sent           :6                       TCN: 0, Config: 0, RST: 0, MST: 6 BPDU Received       :549                       TCN: 0, Config: 0, RST: 0, MST: 549```          我们可以按照如下流程解读得到的数据：这是一份非常完整的STP（生成树协议）信息输出\## 📌 一、全局信息（Global Info）—— 网络的大局观这部分描述的是&quot;整个生成树网络&quot;的整体情况。
-——-[CIST Global Info][Mode MSTP]——-
-**解释**：CIST 是&quot;公共与内部生成树&quot;的缩写，是 MSTP 中所有实例的&quot;总根&quot;所在的树。`[Mode MSTP]` 表示当前运行的是多生成树协议模式。| 参数 | 数值（以SW1为例） | 直白翻译 | 作用 || :--- | :--- | :--- | :--- || **CIST Bridge** | `32768.4c1f-ccde-02e8` | **我（这台交换机）的身份ID**。由&quot;优先级(32768)+MAC地址&quot;组成。 | 在STP选举中，每个交换机都用这个ID标识自己。数值越小越优先。 || **Config Times** | `Hello 2s MaxAge 20s FwDly 15s MaxHop 20` | **配置的计时器参数**。 | 这是默认写在配置里的时间参数。Hello=2秒发一次心跳包；MaxAge=20秒收不到心跳就认为链路断了；FwDly=15秒状态切换延迟；MaxHop=20跳最大网络直径。 || **Active Times** | `Hello 2s MaxAge 20s FwDly 15s MaxHop 20` | **当前正在生效的计时器参数**。 | 正常情况下与Config一致。如果手动改了配置，这里显示实际生效的值。 || **CIST Root/ERPC** | `32768.4c1f-cc2b-47ba / 20000` | **根桥是谁，我到它的开销是多少。** | **这是最关键的信息之一**。根桥ID是`32768.4c1f-cc2b-47ba`，SW1到根桥的累计路径开销是20000。 || **CIST RegRoot/IRPC** | `32768.4c1f-ccde-02e8 / 0` | **我所在区域的根桥是谁，我到区域根的开销。** | 在MSTP中，每个区域有自己的根。这里显示区域根就是SW1自己（因为我的ID就是它），到自己开销为0。 || **CIST RootPortId** | `128.2` | **我去往根桥的&quot;出口&quot;是哪个端口。** | `128.2` 表示：端口优先级128 + 端口号2（即GigabitEthernet0/0/2）。意思就是：**SW1通过2号口去往根桥。** || **BPDU-Protection** | `Disabled` | **BPDU保护功能已关闭。** | 如果开启，当边缘端口收到BPDU时会自动关闭该端口，防止非法交换机接入。 || **TC or TCN received** | `12` | **这台交换机一共收到了12次拓扑变化通知。** | TC = Topology Change（拓扑变化）。每发生一次网络变动（比如线断了），这个数字就加1。如果数字疯狂增长，说明网络不稳定。 || **TC count per hello** | `0` | **每个Hello周期内收到的TC数量。** | 当前为0，表示最近网络很稳定，没有频繁变动。 || **STP Converge Mode** | `Normal` | **收敛模式为普通模式。** | 华为设备还有&quot;Fast&quot;模式，可以加速收敛。Normal是默认的。 || **Time since last TC** | `0 days 0h:2m:12s` | **距离上次拓扑变化过去了2分12秒。** | 说明网络在2分钟前刚发生过变化（可能你刚插拔了网线）。 || **Number of TC** | `7` | **已经累计发生了7次拓扑变化。** | 这是自从交换机开机以来的总次数。 || **Last TC occurred** | `GigabitEthernet0/0/2` | **最后一次拓扑变化发生在2号口。** | 说明最后一次网络变动是2号口引起的（可能拔插了2号口的线）。 |---## 📌 二、端口信息（Port Info）—— 每个接口的&quot;体检报告&quot;这部分针对每个物理端口，详细描述它在STP中的角色和状态。### 🔹 Port1（GigabitEthernet0/0/1）—— 被阻塞的备用端口
-—-[Port1(GigabitEthernet0&#x2F;0&#x2F;1)][DISCARDING]—-
-| 参数 | 数值 | 直白翻译 | 作用 || :--- | :--- | :--- | :--- || **Port Protocol** | `Enabled` | 这个端口启用了STP协议。 | 如果Disabled，这个口不参与STP计算，可能造成环路。 || **Port Role** | `Alternate Port` | **端口角色：替代端口（备用）** | 这是被阻塞的端口，平时不转发数据，只监听BPDU。如果根端口（ROOT）挂了，它会上位。 || **Port Priority** | `128` | 端口优先级为128。 | 默认值。在选举时，数值越小越优先。 || **Port Cost(Dot1T)** | `Config=auto / Active=20000` | 配置为自动计算，实际生效开销为20000。 | 端口开销表示&quot;通过这个口出去要花多大代价&quot;。越大说明路径越差。Active=20000是因为这是千兆口（默认开销值）。 || **Designated Bridge/Port** | `32768.4c1f-cc38-0f51 / 128.1` | **这条链路对面的交换机ID和对面的端口号。** | 对面是SW2（MAC `...38-0f51`），它用1号口连接我。这说明了&quot;谁在对岸&quot;。 || **Port Edged** | `Config=default / Active=disabled` | 配置默认，实际未启用边缘端口。 | 边缘端口是专门接PC的，能快速收敛。这里Disabled说明接的是交换机。 || **Point-to-point** | `Config=auto / Active=true` | 自动检测，实际为点对点链路。 | 说明这个口接的是另一台交换机（而不是集线器），全双工。 || **Transit Limit** | `147 packets/hello-time` | 每个Hello周期内最多发送147个BPDU。 | 防止BPDU风暴的限速机制。 || **Protection Type** | `None` | 未开启任何端口保护。 | 常见保护类型有：Root（根保护）、Loop（环路保护）、BPDU（BPDU保护）。 || **Port STP Mode** | `MSTP` | 这个端口运行的是MSTP协议。 | 与全局一致。 || **Port Protocol Type** | `Config=auto / Active=dot1s` | 协议类型自动，实际为dot1s（MSTP标准）。 | dot1s是IEEE关于MSTP的标准编号。 || **BPDU Encapsulation** | `Config=stp / Active=stp` | BPDU封装格式为STP标准格式。 | 华为设备默认使用标准格式，保持兼容性。 || **PortTimes** | `Hello 2s MaxAge 20s FwDly 15s RemHop 20` | 这个端口的计时器参数。 | RemHop=剩余跳数，每经过一台设备减1。到达0时BPDU被丢弃，控制网络直径。 || **TC or TCN send** | `2` | 这个端口发送了2次拓扑变化通知。 | 通知邻居网络发生了变化。 || **TC or TCN received** | `7` | 这个端口收到了7次拓扑变化通知。 | 说明邻居那边发生过7次网络变动。 || **BPDU Sent** | `3` | 总共发送了3个BPDU报文。 | 其中：TCN=0（拓扑变化通知包），Config=0（STP配置包），RST=0（RSTP包），MST=3（MSTP包）。**说明邻居之间只发了MSTP格式的BPDU。** || **BPDU Received** | `438` | 总共收到了438个BPDU报文。 | 全部是MSTP格式（438个）。说明对端设备也是MSTP模式，协商顺利。 |---### 🔹 Port2（GigabitEthernet0/0/2）—— 转发数据的主端口
-—-[Port2(GigabitEthernet0&#x2F;0&#x2F;2)][FORWARDING]—-
+    <title>关于twikoo不显示设置的问题</title>
+    <url>/post/0000000013/</url>
+    <content><![CDATA[Twikoo 评论系统：找不到设置按钮？一招解决问题现象当你部署好 Twikoo 评论系统后，想进入后台管理面板，却发现页面上怎么也找不到那个“齿轮”或“设置”图标，这是怎么回事？
+原因分析Twikoo 的设计逻辑是：只有被识别为博主（管理员）的访客，才能看到管理入口。如果你还没有在评论框中输入过你预设的博主昵称并提交一条评论，系统就无法确认你的身份，自然也就不会显示设置按钮。
+解决步骤第一步：输入博主昵称在评论区的昵称栏，输入你在 Twikoo 管理端（或环境变量）中设置的 ADMIN_NAME（博主昵称）。
+第二步：发表一条评论随便输入一条评论内容，例如“测试”，然后点击提交。
+第三步：刷新页面评论提交成功后，按 F5 刷新页面。现在你应该能在评论区的右上角看到“设置”图标（齿轮状）了。点击它即可进入 Twikoo 管理面板。
+其他可能的原因如果以上操作后仍未出现，请检查：
 
-与Port1类似，但这里有几个关键差异：
+你的 Twikoo 版本是否为最新。
+浏览器控制台（F12）是否有报错信息。
+是否在 Twikoo 环境变量中正确配置了 ADMIN_NAME。
 
-| 参数 | 数值 | 解读 |
-| :--- | :--- | :--- |
-| **Port Role** | `Root Port` | **这是根端口！** 这个口是SW1去往根桥（SW3）的通道，正在转发数据。 |
-| **Designated Bridge/Port** | `32768.4c1f-cc2b-47ba / 128.1` | 对端是根桥SW3（MAC `...2b-47ba`），它用1号口连接我。**这说明SW1的2号口直接连到了根桥SW3的1号口！** |
-
----
-
-## 🧠 三、综合&quot;案件分析&quot;—— 三台交换机的关系网
-
-根据你提供的三台交换机的输出，我们可以还原出整个拓扑：
-
-| 交换机 | CIST Bridge（自己ID） | 根桥是谁？ | 根端口是哪个？ | 端口角色总结 |
-| :--- | :--- | :--- | :--- | :--- |
-| **SW1** | `32768.4c1f-ccde-02e8` | SW3 | Port2（G0/0/2） | Port1=ALTE（阻塞），Port2=ROOT（转发） |
-| **SW2** | `32768.4c1f-cc38-0f51` | SW3 | Port2（G0/0/2） | Port1=DESI（转发），Port2=ROOT（转发） |
-| **SW3** | `32768.4c1f-cc2b-47ba` | 自己（根桥） | 无 | Port1=DESI（转发），Port2=DESI（转发） |
-
-### 🎯 结论：
-
-1. **根桥是 SW3**（因为它的 `CIST Root/ERPC` 中，根桥ID就是它自己，且 ERPC = 0）。
-2. **SW1 的 2 号口连到了 SW3 的 1 号口**（从 `Designated Bridge/Port` 可以确认）。
-3. **SW1 的 1 号口连到了 SW2 的 1 号口**（因为对面是 `...38-0f51`，即SW2）。
-4. **SW2 的 2 号口连到了 SW3 的 2 号口**（因为对面是 `...2b-47ba`，即SW3）。
-5. **环路被切断的位置**：SW1 的 1 号口被阻塞（`DISCARDING` / `Alternate Port`），因为 SW2 在链路竞争中获胜。
-
----
-
-## 💎 快速记忆口诀（背下来，面试有用）
-
-- **CIST Bridge** = 我的身份证。
-- **CIST Root/ERPC** = 老大是谁，我到老大有多远。
-- **Root Port** = 我的耳朵（听老大的）。
-- **Designated Port** = 我的嘴巴（对下发言）。
-- **Alternate Port** = 我的备用耳朵（平时堵着，老大失聪了才用）。
-- **TC count** = 网络波动计数器，数字乱跳就说明网络不稳。
-
-这份笔记覆盖了华为交换机 `display stp` 输出的全部核心字段。
-
-]]></content>
+总结Twikoo 通过评论昵称来识别博主身份，这是一个非常巧妙且无需额外登录的安全机制。只要记住先“评论”再“管理”的逻辑即可。
+结后语作者热衷于帮每个人去解决一些力所能及的事情，如果你有问题可以联系mail@rinai这个邮箱哦，也可以在关于页看看作者的其他联系方式哦]]></content>
       <tags>
-        <tag>网络运维</tag>
-        <tag>笔记</tag>
-        <tag>交换机</tag>
-        <tag>STP</tag>
-        <tag>MSTP</tag>
-        <tag>生成树协议</tag>
+        <tag>twikoo</tag>
+        <tag>Twikoo</tag>
+        <tag>常见小问题</tag>
       </tags>
   </entry>
   <entry>
@@ -881,28 +842,6 @@ GPG &gt;&#x3D;2.1
       </tags>
   </entry>
   <entry>
-    <title>关于twikoo不显示设置的问题</title>
-    <url>/post/0000000013/</url>
-    <content><![CDATA[Twikoo 评论系统：找不到设置按钮？一招解决问题现象当你部署好 Twikoo 评论系统后，想进入后台管理面板，却发现页面上怎么也找不到那个“齿轮”或“设置”图标，这是怎么回事？
-原因分析Twikoo 的设计逻辑是：只有被识别为博主（管理员）的访客，才能看到管理入口。如果你还没有在评论框中输入过你预设的博主昵称并提交一条评论，系统就无法确认你的身份，自然也就不会显示设置按钮。
-解决步骤第一步：输入博主昵称在评论区的昵称栏，输入你在 Twikoo 管理端（或环境变量）中设置的 ADMIN_NAME（博主昵称）。
-第二步：发表一条评论随便输入一条评论内容，例如“测试”，然后点击提交。
-第三步：刷新页面评论提交成功后，按 F5 刷新页面。现在你应该能在评论区的右上角看到“设置”图标（齿轮状）了。点击它即可进入 Twikoo 管理面板。
-其他可能的原因如果以上操作后仍未出现，请检查：
-
-你的 Twikoo 版本是否为最新。
-浏览器控制台（F12）是否有报错信息。
-是否在 Twikoo 环境变量中正确配置了 ADMIN_NAME。
-
-总结Twikoo 通过评论昵称来识别博主身份，这是一个非常巧妙且无需额外登录的安全机制。只要记住先“评论”再“管理”的逻辑即可。
-结后语作者热衷于帮每个人去解决一些力所能及的事情，如果你有问题可以联系mail@rinai这个邮箱哦，也可以在关于页看看作者的其他联系方式哦]]></content>
-      <tags>
-        <tag>twikoo</tag>
-        <tag>Twikoo</tag>
-        <tag>常见小问题</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>VS2022报错RC22103解决方法</title>
     <url>/post/0000000019/</url>
     <content><![CDATA[VS2022报错RC22103解决方法在使用Visual Studio 2022进行C++开发时，在添加资源时有时候会遇到报错RC22103的问题。这个错误通常是由于资源文件的路径或格式不正确引起的。下面将详细介绍解决该问题的步骤。
@@ -924,15 +863,64 @@ GPG &gt;&#x3D;2.1
       </tags>
   </entry>
   <entry>
-    <title>CPP学习记录1</title>
-    <url>/post/000000015/</url>
-    <content><![CDATA[]]></content>
+    <title>STP教程之display stp命令详解</title>
+    <url>/post/0000000021/</url>
+    <content><![CDATA[命令执行结果假设我们执行display stp命令假设得到如下数据：
+[sw1]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-ccde-02e8Config Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 20000CIST RegRoot/IRPC   :32768.4c1f-ccde-02e8 / 0CIST RootPortId     :128.2BPDU-Protection     :DisabledTC or TCN received  :12TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:2m:12sNumber of TC        :7Last TC occurred    :GigabitEthernet0/0/2----[Port1(GigabitEthernet0/0/1)][DISCARDING]---- Port Protocol       :Enabled Port Role           :Alternate Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc38-0f51 / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :7 BPDU Sent           :3                       TCN: 0, Config: 0, RST: 0, MST: 3 BPDU Received       :438                       TCN: 0, Config: 0, RST: 0, MST: 438----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Root Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :5 BPDU Sent           :4                       TCN: 0, Config: 0, RST: 0, MST: 4 BPDU Received       :440                       TCN: 0, Config: 0, RST: 0, MST: 440                                              [sw3]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-cc2b-47baConfig Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 0CIST RegRoot/IRPC   :32768.4c1f-cc2b-47ba / 0CIST RootPortId     :0.0BPDU-Protection     :DisabledTC or TCN received  :4TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:4m:52sNumber of TC        :7Last TC occurred    :GigabitEthernet0/0/1----[Port1(GigabitEthernet0/0/1)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :1 TC or TCN received  :0 BPDU Sent           :132                       TCN: 0, Config: 0, RST: 0, MST: 132 BPDU Received       :1                       TCN: 0, Config: 0, RST: 0, MST: 1----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.2 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :0 BPDU Sent           :226                       TCN: 0, Config: 0, RST: 0, MST: 226 BPDU Received       :1                       TCN: 0, Config: 0, RST: 0, MST: 1          &lt;sw2&gt;system-viewEnter system view, return user view with Ctrl+Z.[sw2]display stp-------[CIST Global Info][Mode MSTP]-------CIST Bridge         :32768.4c1f-cc38-0f51Config Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20Active Times        :Hello 2s MaxAge 20s FwDly 15s MaxHop 20CIST Root/ERPC      :32768.4c1f-cc2b-47ba / 20000CIST RegRoot/IRPC   :32768.4c1f-cc38-0f51 / 0CIST RootPortId     :128.2BPDU-Protection     :DisabledTC or TCN received  :9TC count per hello  :0STP Converge Mode   :Normal Time since last TC  :0 days 0h:0m:3sNumber of TC        :8Last TC occurred    :GigabitEthernet0/0/2----[Port1(GigabitEthernet0/0/1)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Designated Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc38-0f51 / 128.1 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :9 TC or TCN received  :2 BPDU Sent           :545                       TCN: 0, Config: 0, RST: 0, MST: 545 BPDU Received       :3                       TCN: 0, Config: 0, RST: 0, MST: 3----[Port2(GigabitEthernet0/0/2)][FORWARDING]---- Port Protocol       :Enabled Port Role           :Root Port Port Priority       :128 Port Cost(Dot1T )   :Config=auto / Active=20000 Designated Bridge/Port   :32768.4c1f-cc2b-47ba / 128.2 Port Edged          :Config=default / Active=disabled Point-to-point      :Config=auto / Active=true Transit Limit       :147 packets/hello-time Protection Type     :None Port STP Mode       :MSTP  Port Protocol Type  :Config=auto / Active=dot1s BPDU Encapsulation  :Config=stp / Active=stp PortTimes           :Hello 2s MaxAge 20s FwDly 15s RemHop 20 TC or TCN send      :2 TC or TCN received  :7 BPDU Sent           :6                       TCN: 0, Config: 0, RST: 0, MST: 6 BPDU Received       :549                       TCN: 0, Config: 0, RST: 0, MST: 549```          我们可以按照如下流程解读得到的数据：这是一份非常完整的STP（生成树协议）信息输出\## 📌 一、全局信息（Global Info）—— 网络的大局观这部分描述的是&quot;整个生成树网络&quot;的整体情况。
+——-[CIST Global Info][Mode MSTP]——-
+**解释**：CIST 是&quot;公共与内部生成树&quot;的缩写，是 MSTP 中所有实例的&quot;总根&quot;所在的树。`[Mode MSTP]` 表示当前运行的是多生成树协议模式。| 参数 | 数值（以SW1为例） | 直白翻译 | 作用 || :--- | :--- | :--- | :--- || **CIST Bridge** | `32768.4c1f-ccde-02e8` | **我（这台交换机）的身份ID**。由&quot;优先级(32768)+MAC地址&quot;组成。 | 在STP选举中，每个交换机都用这个ID标识自己。数值越小越优先。 || **Config Times** | `Hello 2s MaxAge 20s FwDly 15s MaxHop 20` | **配置的计时器参数**。 | 这是默认写在配置里的时间参数。Hello=2秒发一次心跳包；MaxAge=20秒收不到心跳就认为链路断了；FwDly=15秒状态切换延迟；MaxHop=20跳最大网络直径。 || **Active Times** | `Hello 2s MaxAge 20s FwDly 15s MaxHop 20` | **当前正在生效的计时器参数**。 | 正常情况下与Config一致。如果手动改了配置，这里显示实际生效的值。 || **CIST Root/ERPC** | `32768.4c1f-cc2b-47ba / 20000` | **根桥是谁，我到它的开销是多少。** | **这是最关键的信息之一**。根桥ID是`32768.4c1f-cc2b-47ba`，SW1到根桥的累计路径开销是20000。 || **CIST RegRoot/IRPC** | `32768.4c1f-ccde-02e8 / 0` | **我所在区域的根桥是谁，我到区域根的开销。** | 在MSTP中，每个区域有自己的根。这里显示区域根就是SW1自己（因为我的ID就是它），到自己开销为0。 || **CIST RootPortId** | `128.2` | **我去往根桥的&quot;出口&quot;是哪个端口。** | `128.2` 表示：端口优先级128 + 端口号2（即GigabitEthernet0/0/2）。意思就是：**SW1通过2号口去往根桥。** || **BPDU-Protection** | `Disabled` | **BPDU保护功能已关闭。** | 如果开启，当边缘端口收到BPDU时会自动关闭该端口，防止非法交换机接入。 || **TC or TCN received** | `12` | **这台交换机一共收到了12次拓扑变化通知。** | TC = Topology Change（拓扑变化）。每发生一次网络变动（比如线断了），这个数字就加1。如果数字疯狂增长，说明网络不稳定。 || **TC count per hello** | `0` | **每个Hello周期内收到的TC数量。** | 当前为0，表示最近网络很稳定，没有频繁变动。 || **STP Converge Mode** | `Normal` | **收敛模式为普通模式。** | 华为设备还有&quot;Fast&quot;模式，可以加速收敛。Normal是默认的。 || **Time since last TC** | `0 days 0h:2m:12s` | **距离上次拓扑变化过去了2分12秒。** | 说明网络在2分钟前刚发生过变化（可能你刚插拔了网线）。 || **Number of TC** | `7` | **已经累计发生了7次拓扑变化。** | 这是自从交换机开机以来的总次数。 || **Last TC occurred** | `GigabitEthernet0/0/2` | **最后一次拓扑变化发生在2号口。** | 说明最后一次网络变动是2号口引起的（可能拔插了2号口的线）。 |---## 📌 二、端口信息（Port Info）—— 每个接口的&quot;体检报告&quot;这部分针对每个物理端口，详细描述它在STP中的角色和状态。### 🔹 Port1（GigabitEthernet0/0/1）—— 被阻塞的备用端口
+—-[Port1(GigabitEthernet0&#x2F;0&#x2F;1)][DISCARDING]—-
+| 参数 | 数值 | 直白翻译 | 作用 || :--- | :--- | :--- | :--- || **Port Protocol** | `Enabled` | 这个端口启用了STP协议。 | 如果Disabled，这个口不参与STP计算，可能造成环路。 || **Port Role** | `Alternate Port` | **端口角色：替代端口（备用）** | 这是被阻塞的端口，平时不转发数据，只监听BPDU。如果根端口（ROOT）挂了，它会上位。 || **Port Priority** | `128` | 端口优先级为128。 | 默认值。在选举时，数值越小越优先。 || **Port Cost(Dot1T)** | `Config=auto / Active=20000` | 配置为自动计算，实际生效开销为20000。 | 端口开销表示&quot;通过这个口出去要花多大代价&quot;。越大说明路径越差。Active=20000是因为这是千兆口（默认开销值）。 || **Designated Bridge/Port** | `32768.4c1f-cc38-0f51 / 128.1` | **这条链路对面的交换机ID和对面的端口号。** | 对面是SW2（MAC `...38-0f51`），它用1号口连接我。这说明了&quot;谁在对岸&quot;。 || **Port Edged** | `Config=default / Active=disabled` | 配置默认，实际未启用边缘端口。 | 边缘端口是专门接PC的，能快速收敛。这里Disabled说明接的是交换机。 || **Point-to-point** | `Config=auto / Active=true` | 自动检测，实际为点对点链路。 | 说明这个口接的是另一台交换机（而不是集线器），全双工。 || **Transit Limit** | `147 packets/hello-time` | 每个Hello周期内最多发送147个BPDU。 | 防止BPDU风暴的限速机制。 || **Protection Type** | `None` | 未开启任何端口保护。 | 常见保护类型有：Root（根保护）、Loop（环路保护）、BPDU（BPDU保护）。 || **Port STP Mode** | `MSTP` | 这个端口运行的是MSTP协议。 | 与全局一致。 || **Port Protocol Type** | `Config=auto / Active=dot1s` | 协议类型自动，实际为dot1s（MSTP标准）。 | dot1s是IEEE关于MSTP的标准编号。 || **BPDU Encapsulation** | `Config=stp / Active=stp` | BPDU封装格式为STP标准格式。 | 华为设备默认使用标准格式，保持兼容性。 || **PortTimes** | `Hello 2s MaxAge 20s FwDly 15s RemHop 20` | 这个端口的计时器参数。 | RemHop=剩余跳数，每经过一台设备减1。到达0时BPDU被丢弃，控制网络直径。 || **TC or TCN send** | `2` | 这个端口发送了2次拓扑变化通知。 | 通知邻居网络发生了变化。 || **TC or TCN received** | `7` | 这个端口收到了7次拓扑变化通知。 | 说明邻居那边发生过7次网络变动。 || **BPDU Sent** | `3` | 总共发送了3个BPDU报文。 | 其中：TCN=0（拓扑变化通知包），Config=0（STP配置包），RST=0（RSTP包），MST=3（MSTP包）。**说明邻居之间只发了MSTP格式的BPDU。** || **BPDU Received** | `438` | 总共收到了438个BPDU报文。 | 全部是MSTP格式（438个）。说明对端设备也是MSTP模式，协商顺利。 |---### 🔹 Port2（GigabitEthernet0/0/2）—— 转发数据的主端口
+—-[Port2(GigabitEthernet0&#x2F;0&#x2F;2)][FORWARDING]—-
+
+与Port1类似，但这里有几个关键差异：
+
+| 参数 | 数值 | 解读 |
+| :--- | :--- | :--- |
+| **Port Role** | `Root Port` | **这是根端口！** 这个口是SW1去往根桥（SW3）的通道，正在转发数据。 |
+| **Designated Bridge/Port** | `32768.4c1f-cc2b-47ba / 128.1` | 对端是根桥SW3（MAC `...2b-47ba`），它用1号口连接我。**这说明SW1的2号口直接连到了根桥SW3的1号口！** |
+
+---
+
+## 🧠 三、综合&quot;案件分析&quot;—— 三台交换机的关系网
+
+根据你提供的三台交换机的输出，我们可以还原出整个拓扑：
+
+| 交换机 | CIST Bridge（自己ID） | 根桥是谁？ | 根端口是哪个？ | 端口角色总结 |
+| :--- | :--- | :--- | :--- | :--- |
+| **SW1** | `32768.4c1f-ccde-02e8` | SW3 | Port2（G0/0/2） | Port1=ALTE（阻塞），Port2=ROOT（转发） |
+| **SW2** | `32768.4c1f-cc38-0f51` | SW3 | Port2（G0/0/2） | Port1=DESI（转发），Port2=ROOT（转发） |
+| **SW3** | `32768.4c1f-cc2b-47ba` | 自己（根桥） | 无 | Port1=DESI（转发），Port2=DESI（转发） |
+
+### 🎯 结论：
+
+1. **根桥是 SW3**（因为它的 `CIST Root/ERPC` 中，根桥ID就是它自己，且 ERPC = 0）。
+2. **SW1 的 2 号口连到了 SW3 的 1 号口**（从 `Designated Bridge/Port` 可以确认）。
+3. **SW1 的 1 号口连到了 SW2 的 1 号口**（因为对面是 `...38-0f51`，即SW2）。
+4. **SW2 的 2 号口连到了 SW3 的 2 号口**（因为对面是 `...2b-47ba`，即SW3）。
+5. **环路被切断的位置**：SW1 的 1 号口被阻塞（`DISCARDING` / `Alternate Port`），因为 SW2 在链路竞争中获胜。
+
+---
+
+## 💎 快速记忆口诀（背下来，面试有用）
+
+- **CIST Bridge** = 我的身份证。
+- **CIST Root/ERPC** = 老大是谁，我到老大有多远。
+- **Root Port** = 我的耳朵（听老大的）。
+- **Designated Port** = 我的嘴巴（对下发言）。
+- **Alternate Port** = 我的备用耳朵（平时堵着，老大失聪了才用）。
+- **TC count** = 网络波动计数器，数字乱跳就说明网络不稳。
+
+这份笔记覆盖了华为交换机 `display stp` 输出的全部核心字段。
+
+]]></content>
       <tags>
-        <tag>C++</tag>
-        <tag>CPP</tag>
-        <tag>学习笔记</tag>
-        <tag>编程</tag>
-        <tag>随记</tag>
+        <tag>网络运维</tag>
+        <tag>笔记</tag>
+        <tag>交换机</tag>
+        <tag>STP</tag>
+        <tag>MSTP</tag>
+        <tag>生成树协议</tag>
       </tags>
   </entry>
   <entry>
@@ -1195,6 +1183,18 @@ Cloudflare - 综合网络服务商，提供CDN、DNS、WAF等服务，
       </tags>
   </entry>
   <entry>
+    <title>CPP学习记录1</title>
+    <url>/post/000000015/</url>
+    <content><![CDATA[]]></content>
+      <tags>
+        <tag>C++</tag>
+        <tag>CPP</tag>
+        <tag>学习笔记</tag>
+        <tag>编程</tag>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>STP生成树协议笔记</title>
     <url>/post/000000020/</url>
     <content><![CDATA[STP生成树协议主要有以下知识点：
@@ -1293,6 +1293,245 @@ BPDU——STP的通信基石STP协议依赖**BPDU（Bridge Protocol Data Unit，
         <tag>STP</tag>
         <tag>生成树协议</tag>
         <tag>故障排查</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>OSPF之建立邻居教程</title>
+    <url>/post/000000022/</url>
+    <content><![CDATA[OSPF之建立邻居教程📘 OSPF 第一阶段实验笔记（邻居建立）适用场景：两台华为路由器（或三层交换机）通过以太网直连，运行OSPF协议，建立邻居关系。
+一、实验拓扑与IP规划
+
+
+设备
+接口
+IP地址&#x2F;掩码
+所属OSPF区域
+
+
+
+AR1
+GigabitEthernet0&#x2F;0&#x2F;0
+10.0.12.1/24
+Area 0
+
+
+AR2
+GigabitEthernet0&#x2F;0&#x2F;0
+10.0.12.2/24
+Area 0
+
+
+连线方式：AR1的G0&#x2F;0&#x2F;0口 直连 AR2的G0&#x2F;0&#x2F;0口。
+二、配置步骤（每一步附带白话解释）第一步：进入系统视图并给设备命名&lt;AR1&gt; system-view[AR1] sysname AR1
+
+
+
+
+
+命令
+解释
+
+
+
+system-view
+从用户视图（&lt; &gt;）进入系统配置视图（[ ]），这是所有配置动作的前提。
+
+
+sysname AR1
+修改设备的主机名，便于识别。在真实网络和排障时，看日志能立刻知道是哪台设备出了问题。
+
+
+
+第二步：配置物理接口的IP地址（让链路“活起来”）[AR1] interface GigabitEthernet0/0/0[AR1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0[AR1-GigabitEthernet0/0/0] undo shutdown[AR1-GigabitEthernet0/0/0] quit
+
+
+
+
+
+命令
+解释
+
+
+
+interface GigabitEthernet0/0/0
+进入千兆以太网接口的配置视图。0/0/0 表示第1个槽位、第0个卡、第1号端口。
+
+
+ip address 10.0.12.1 255.255.255.0
+给该接口配置IP地址和子网掩码。/24（即255.255.255.0）表示这个接口所在的网段是 10.0.12.0/24。注意：对端AR2的接口必须配置同一网段的IP（如10.0.12.2），否则IP层无法通信。
+
+
+undo shutdown
+开启该接口（华为接口默认开启，但养成习惯敲这一句可以避免因误操作shutdown导致的故障）。
+
+
+quit
+退出当前接口视图，返回系统视图。
+
+
+验证这一步是否成功：
+[AR1] display ip interface brief
+
+查看 GigabitEthernet0/0/0 行的 Physical 和 Protocol 是否都是 UP。如果显示 DOWN，说明网线没插好、对端设备没开机或IP地址配错了。
+
+第三步：启动OSPF进程并配置Router ID[AR1] ospf 1 router-id 1.1.1.1
+
+
+
+
+
+命令
+解释
+
+
+
+ospf 1
+在设备上创建一个OSPF进程，进程号（1）仅具有本地意义（相当于给这个OSPF实例起个名字）。在同一台设备上可以运行多个OSPF进程，用于隔离不同的网络域。
+
+
+router-id 1.1.1.1
+设置这台路由器在OSPF网络中的唯一标识符。必须手动指定，且全网唯一。如果不手动指定，设备会从所有接口IP中自动选一个最大的作为Router ID，这样会导致网络不稳定（如果接口IP变了，Router ID也跟着变）。建议使用环回口（Loopback）地址作为Router ID，因为它永远不down。
+
+
+注意：Router ID 虽然看起来像IP地址，但它不是IP地址（不用于路由转发），它只是一个标识符。你可以写成 1.1.1.1，也可以写成 10.0.0.1，只要全网唯一即可。它不会在路由表里出现，你只能在 display ospf peer 输出里看到它。
+
+第四步：进入OSPF区域视图并宣告网段[AR1-ospf-1] area 0[AR1-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255[AR1-ospf-1-area-0.0.0.0] quit[AR1-ospf-1] quit
+
+
+
+
+
+命令
+解释
+
+
+
+area 0
+进入OSPF区域0（即骨干区域）的配置视图。所有OSPF网络必须有一个Area 0，其他区域必须直接或间接连接到Area 0。你以后配多区域时，Area 0是“总枢纽”。
+
+
+network 10.0.12.0 0.0.0.255
+这是最关键的一句。- 10.0.12.0：要宣告的网段地址。- 0.0.0.255：通配符掩码（Wildcard Mask），不是子网掩码！它是子网掩码的“反码”（即 255.255.255.255 - 255.255.255.0 &#x3D; 0.0.0.255）。- 效果：告诉OSPF，“任何IP地址落在 10.0.12.0/24 这个范围内的接口，都在Area 0里运行OSPF”。新手常见错误：把 0.0.0.255 写成 255.255.255.0，这是错的！OSPF的network语句用的是通配符掩码。
+
+
+
+AR2 配置（完全对称，只需改IP和Router ID）：
+&lt;AR2&gt; system-view[AR2] sysname AR2[AR2] interface GigabitEthernet0/0/0[AR2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0[AR2-GigabitEthernet0/0/0] undo shutdown[AR2-GigabitEthernet0/0/0] quit[AR2] ospf 1 router-id 2.2.2.2[AR2-ospf-1] area 0[AR2-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255[AR2-ospf-1-area-0.0.0.0] quit[AR2-ospf-1] quit
+
+配置完成后，敲 display ospf peer brief 验证：
+[AR1] display ospf peer brief
+
+你应该看到：
+OSPF Process 1 with Router ID 1.1.1.1         Peer Statistic Information------------------------------------------------------------------- Area Id          Interface           Neighbor id    State   0.0.0.0          GigabitEthernet0/0/0  2.2.2.2        Full      -------------------------------------------------------------------
+
+State 为 Full 表示邻居关系建立成功，OSPF已开始交换路由信息。
+
+三、OSPF 邻居建立状态机（供笔记记录）
+
+
+状态
+含义
+排障切入点
+
+
+
+Down
+尚未收到对方的Hello报文
+检查物理链路（接口是否UP、IP是否配通）
+
+
+Init
+收到了Hello报文，但未确认双向通信
+检查区域ID（Area）是否一致
+
+
+2-Way
+双向通信建立，开始选举DR&#x2F;BDR
+检查Hello&#x2F;Dead间隔是否一致
+
+
+Exstart
+开始主从协商，决定谁先发送数据库摘要
+检查MTU是否一致（华为默认忽略MTU检查，但在某些场景下需要手动开启）
+
+
+Exchange
+交换数据库摘要（DD报文），描述本地LSDB的目录
+检查是否收到DD报文（display ospf statistics）
+
+
+Loading
+请求并接收对方详细的链路状态信息（LSR&#x2F;LSU报文）
+检查网络是否丢包
+
+
+Full
+完全邻接，双方LSDB已同步
+✅ 成功状态
+
+
+关键约束条件（邻居建立必须匹配的“三要素”）：
+
+Area ID 必须一致。
+Hello 间隔（Hello Interval）和 Dead 间隔（Dead Interval）必须一致。
+认证类型和认证密码必须一致（如果配置了认证）。
+
+
+四、新手常见排错场景与解决办法❌ 场景1：display ospf peer 没有输出（邻居没建立）排查步骤：
+
+检查物理层：display interface GigabitEthernet0/0/0，确认 current state 是 UP。
+检查IP层：ping 10.0.12.2，确认能通。
+检查OSPF是否宣告正确：在AR1上敲 display ospf interface，看 GigabitEthernet0/0/0 的 State 是否为 DR 或 BDR 或 DROther。如果该接口未出现在此输出中，说明 network 宣告的网段与接口IP不在同一范围。
+
+❌ 场景2：邻居状态卡在 Exstart 或 Exchange 不动排查步骤：
+
+检查MTU是否一致：在接口视图下敲 display this，看 mtu 值（华为默认不强制MTU检查，但某些场景下需要手动关闭MTU检测：ospf mtu-enable）。
+检查是否启用了认证：如果一侧配了 ospf authentication-mode md5，另一侧没配，邻居会一直起不来。
+
+❌ 场景3：邻居状态在 2-Way 和 Full 之间反复震荡排查步骤：
+
+检查 Hello 间隔 和 Dead 间隔 是否一致。在接口视图下敲 ospf timer hello 10 可以修改（默认为10秒），Dead 默认为 Hello 的4倍（40秒）。如果一侧改了Hello为5秒，另一侧仍为10秒，则Dead时间会不一致（10秒 vs 40秒），邻居建立失败。
+
+
+五、你已有的命令速查表（放在笔记末尾）
+
+
+目的
+命令
+
+
+
+查看OSPF邻居状态
+display ospf peer brief
+
+
+查看OSPF邻居详细信息
+display ospf peer GigabitEthernet0/0/0
+
+
+查看OSPF接口状态
+display ospf interface
+
+
+查看OSPF错误统计
+display ospf error（排障神器）
+
+
+查看OSPF路由表
+display ospf routing
+
+
+查看当前所有OSPF配置
+&#96;display current-configuration
+
+
+
+]]></content>
+      <tags>
+        <tag>网络运维</tag>
+        <tag>交换机</tag>
+        <tag>路由器</tag>
+        <tag>ospf</tag>
       </tags>
   </entry>
   <entry>
@@ -1577,245 +1816,6 @@ ABR
       </tags>
   </entry>
   <entry>
-    <title>OSPF之建立邻居教程</title>
-    <url>/post/000000022/</url>
-    <content><![CDATA[OSPF之建立邻居教程📘 OSPF 第一阶段实验笔记（邻居建立）适用场景：两台华为路由器（或三层交换机）通过以太网直连，运行OSPF协议，建立邻居关系。
-一、实验拓扑与IP规划
-
-
-设备
-接口
-IP地址&#x2F;掩码
-所属OSPF区域
-
-
-
-AR1
-GigabitEthernet0&#x2F;0&#x2F;0
-10.0.12.1/24
-Area 0
-
-
-AR2
-GigabitEthernet0&#x2F;0&#x2F;0
-10.0.12.2/24
-Area 0
-
-
-连线方式：AR1的G0&#x2F;0&#x2F;0口 直连 AR2的G0&#x2F;0&#x2F;0口。
-二、配置步骤（每一步附带白话解释）第一步：进入系统视图并给设备命名&lt;AR1&gt; system-view[AR1] sysname AR1
-
-
-
-
-
-命令
-解释
-
-
-
-system-view
-从用户视图（&lt; &gt;）进入系统配置视图（[ ]），这是所有配置动作的前提。
-
-
-sysname AR1
-修改设备的主机名，便于识别。在真实网络和排障时，看日志能立刻知道是哪台设备出了问题。
-
-
-
-第二步：配置物理接口的IP地址（让链路“活起来”）[AR1] interface GigabitEthernet0/0/0[AR1-GigabitEthernet0/0/0] ip address 10.0.12.1 255.255.255.0[AR1-GigabitEthernet0/0/0] undo shutdown[AR1-GigabitEthernet0/0/0] quit
-
-
-
-
-
-命令
-解释
-
-
-
-interface GigabitEthernet0/0/0
-进入千兆以太网接口的配置视图。0/0/0 表示第1个槽位、第0个卡、第1号端口。
-
-
-ip address 10.0.12.1 255.255.255.0
-给该接口配置IP地址和子网掩码。/24（即255.255.255.0）表示这个接口所在的网段是 10.0.12.0/24。注意：对端AR2的接口必须配置同一网段的IP（如10.0.12.2），否则IP层无法通信。
-
-
-undo shutdown
-开启该接口（华为接口默认开启，但养成习惯敲这一句可以避免因误操作shutdown导致的故障）。
-
-
-quit
-退出当前接口视图，返回系统视图。
-
-
-验证这一步是否成功：
-[AR1] display ip interface brief
-
-查看 GigabitEthernet0/0/0 行的 Physical 和 Protocol 是否都是 UP。如果显示 DOWN，说明网线没插好、对端设备没开机或IP地址配错了。
-
-第三步：启动OSPF进程并配置Router ID[AR1] ospf 1 router-id 1.1.1.1
-
-
-
-
-
-命令
-解释
-
-
-
-ospf 1
-在设备上创建一个OSPF进程，进程号（1）仅具有本地意义（相当于给这个OSPF实例起个名字）。在同一台设备上可以运行多个OSPF进程，用于隔离不同的网络域。
-
-
-router-id 1.1.1.1
-设置这台路由器在OSPF网络中的唯一标识符。必须手动指定，且全网唯一。如果不手动指定，设备会从所有接口IP中自动选一个最大的作为Router ID，这样会导致网络不稳定（如果接口IP变了，Router ID也跟着变）。建议使用环回口（Loopback）地址作为Router ID，因为它永远不down。
-
-
-注意：Router ID 虽然看起来像IP地址，但它不是IP地址（不用于路由转发），它只是一个标识符。你可以写成 1.1.1.1，也可以写成 10.0.0.1，只要全网唯一即可。它不会在路由表里出现，你只能在 display ospf peer 输出里看到它。
-
-第四步：进入OSPF区域视图并宣告网段[AR1-ospf-1] area 0[AR1-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255[AR1-ospf-1-area-0.0.0.0] quit[AR1-ospf-1] quit
-
-
-
-
-
-命令
-解释
-
-
-
-area 0
-进入OSPF区域0（即骨干区域）的配置视图。所有OSPF网络必须有一个Area 0，其他区域必须直接或间接连接到Area 0。你以后配多区域时，Area 0是“总枢纽”。
-
-
-network 10.0.12.0 0.0.0.255
-这是最关键的一句。- 10.0.12.0：要宣告的网段地址。- 0.0.0.255：通配符掩码（Wildcard Mask），不是子网掩码！它是子网掩码的“反码”（即 255.255.255.255 - 255.255.255.0 &#x3D; 0.0.0.255）。- 效果：告诉OSPF，“任何IP地址落在 10.0.12.0/24 这个范围内的接口，都在Area 0里运行OSPF”。新手常见错误：把 0.0.0.255 写成 255.255.255.0，这是错的！OSPF的network语句用的是通配符掩码。
-
-
-
-AR2 配置（完全对称，只需改IP和Router ID）：
-&lt;AR2&gt; system-view[AR2] sysname AR2[AR2] interface GigabitEthernet0/0/0[AR2-GigabitEthernet0/0/0] ip address 10.0.12.2 255.255.255.0[AR2-GigabitEthernet0/0/0] undo shutdown[AR2-GigabitEthernet0/0/0] quit[AR2] ospf 1 router-id 2.2.2.2[AR2-ospf-1] area 0[AR2-ospf-1-area-0.0.0.0] network 10.0.12.0 0.0.0.255[AR2-ospf-1-area-0.0.0.0] quit[AR2-ospf-1] quit
-
-配置完成后，敲 display ospf peer brief 验证：
-[AR1] display ospf peer brief
-
-你应该看到：
-OSPF Process 1 with Router ID 1.1.1.1         Peer Statistic Information------------------------------------------------------------------- Area Id          Interface           Neighbor id    State   0.0.0.0          GigabitEthernet0/0/0  2.2.2.2        Full      -------------------------------------------------------------------
-
-State 为 Full 表示邻居关系建立成功，OSPF已开始交换路由信息。
-
-三、OSPF 邻居建立状态机（供笔记记录）
-
-
-状态
-含义
-排障切入点
-
-
-
-Down
-尚未收到对方的Hello报文
-检查物理链路（接口是否UP、IP是否配通）
-
-
-Init
-收到了Hello报文，但未确认双向通信
-检查区域ID（Area）是否一致
-
-
-2-Way
-双向通信建立，开始选举DR&#x2F;BDR
-检查Hello&#x2F;Dead间隔是否一致
-
-
-Exstart
-开始主从协商，决定谁先发送数据库摘要
-检查MTU是否一致（华为默认忽略MTU检查，但在某些场景下需要手动开启）
-
-
-Exchange
-交换数据库摘要（DD报文），描述本地LSDB的目录
-检查是否收到DD报文（display ospf statistics）
-
-
-Loading
-请求并接收对方详细的链路状态信息（LSR&#x2F;LSU报文）
-检查网络是否丢包
-
-
-Full
-完全邻接，双方LSDB已同步
-✅ 成功状态
-
-
-关键约束条件（邻居建立必须匹配的“三要素”）：
-
-Area ID 必须一致。
-Hello 间隔（Hello Interval）和 Dead 间隔（Dead Interval）必须一致。
-认证类型和认证密码必须一致（如果配置了认证）。
-
-
-四、新手常见排错场景与解决办法❌ 场景1：display ospf peer 没有输出（邻居没建立）排查步骤：
-
-检查物理层：display interface GigabitEthernet0/0/0，确认 current state 是 UP。
-检查IP层：ping 10.0.12.2，确认能通。
-检查OSPF是否宣告正确：在AR1上敲 display ospf interface，看 GigabitEthernet0/0/0 的 State 是否为 DR 或 BDR 或 DROther。如果该接口未出现在此输出中，说明 network 宣告的网段与接口IP不在同一范围。
-
-❌ 场景2：邻居状态卡在 Exstart 或 Exchange 不动排查步骤：
-
-检查MTU是否一致：在接口视图下敲 display this，看 mtu 值（华为默认不强制MTU检查，但某些场景下需要手动关闭MTU检测：ospf mtu-enable）。
-检查是否启用了认证：如果一侧配了 ospf authentication-mode md5，另一侧没配，邻居会一直起不来。
-
-❌ 场景3：邻居状态在 2-Way 和 Full 之间反复震荡排查步骤：
-
-检查 Hello 间隔 和 Dead 间隔 是否一致。在接口视图下敲 ospf timer hello 10 可以修改（默认为10秒），Dead 默认为 Hello 的4倍（40秒）。如果一侧改了Hello为5秒，另一侧仍为10秒，则Dead时间会不一致（10秒 vs 40秒），邻居建立失败。
-
-
-五、你已有的命令速查表（放在笔记末尾）
-
-
-目的
-命令
-
-
-
-查看OSPF邻居状态
-display ospf peer brief
-
-
-查看OSPF邻居详细信息
-display ospf peer GigabitEthernet0/0/0
-
-
-查看OSPF接口状态
-display ospf interface
-
-
-查看OSPF错误统计
-display ospf error（排障神器）
-
-
-查看OSPF路由表
-display ospf routing
-
-
-查看当前所有OSPF配置
-&#96;display current-configuration
-
-
-
-]]></content>
-      <tags>
-        <tag>网络运维</tag>
-        <tag>交换机</tag>
-        <tag>路由器</tag>
-        <tag>ospf</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>OSPF之特殊路由与路由优化</title>
     <url>/post/000000024/</url>
     <content><![CDATA[📘 OSPF 第三阶段实验笔记：特殊区域与路由优化（Stub &#x2F; Totally Stub &#x2F; NSSA）适用场景：在一个多区域OSPF网络中，边缘区域（如分公司、监控网段）的路由器性能较弱，不需要知道全网详细的外部路由（比如互联网路由），只需要知道“怎么走出去”即可。
@@ -2039,684 +2039,6 @@ display ospf brief
         <tag>交换机</tag>
         <tag>OSPF</tag>
         <tag>路由器</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《从悬赏到封禁：一个公益项目的WAF绕过攻击全记录与分析》</title>
-    <url>/post/0000002/</url>
-    <content><![CDATA[一次价值十元人民币的攻击：我的公益网站漏洞悬赏计划实战复盘
-一条绕过WAF的SQL注入探测请求静静躺在Nginx日志里，它背后是一位跃跃欲试的安全测试者，而我正在思考该为这份“努力”支付多少报酬。
-
-
-01 初心与疑虑去年一月，我决定为自己维护的个人公益图片库启动一个漏洞悬赏计划。这不是一时冲动，而是一种纠结后的妥协。
-作为独立开发者，我知道安全的重要性，但专业的安全审计远远超出我的预算。一个念头浮现：何不拿出象征性的几美元，看看能否吸引到志愿者的注意？
-很快我意识到，在安全领域，几美元不仅买不到专业测试，甚至可能传递出“我不重视安全”的错误信号。我将预算提高到了一点，并设计了一套详细的规则。
-我明确了攻击目标仅限公开的API端点，严格禁止对服务器基础设施的测试。更关键的是，我定义了清晰的漏洞标准：需要证明能“使服务不可用超过10分钟”或“成功绕过程序逻辑消耗大量资源”。
-02 技术布局与防线在发布悬赏前，我完成了一个关键的技术布局：将悬赏页面本身部署在Cloudflare Pages上。
-这意味着攻击者阅读规则时，实际上在与一个静态的、无法被攻破的页面互动。而我真实的API后端，则隐藏在安全配置之后。
-这种分离是战略性的。即便页面被频繁访问，我的核心服务也能安然无恙。悬赏页面成了吸引火力的“诱饵”，真正的战场被我预设在后端防线上。
-一周后，我正式发布了这个计划，等待着未知的测试者到来。
-03 第一波信号：2000次“围观”发布后几小时内，监控数据让我吃了一惊——那个静态的悬赏页面已经收到了超过2000次请求。
-这些请求分布在全球各地，User-Agent五花八门，从常见的浏览器到一些我认不出的工具标识。有趣的是，我的后端API日志此时却异常安静。
-我意识到，这大概率是自动化扫描器在“阅读”我的规则。它们在提取关键信息：那个名为 tutu.php 的API端点地址。真正的攻击还在排队中。
-这段时间成了宝贵的战备窗口。我再次检查了WAF规则，确保所有SQL注入、XSS攻击的防护都处于“阻止”模式，并为API端点设置了严格的速率限制。
-04 真正的试探：五条攻击记录几天后，预期的攻击终于出现在Nginx日志中。来自IP 103.xxx.xxx.xxx的测试者开始了系统性的探测。
-第一条记录显示他尝试了SQL注入：id=1&#39; REGEXP &#39;.*&#39;。这是在测试我的数据库是否会对异常输入做出非预期响应。
-紧接着是id=1&#39; IN (&#39;1&#39;)，另一条经典的SQL注入探测语句。
-然后他转向命令注入尝试：id=|id，看是否能通过管道符执行系统命令。
-第四条记录更有意思：path=/.env。他在寻找可能泄露敏感信息的配置文件。
-最后，他展示了一点技巧：id=1&#39;/**/REGEXP/**/&#39;.*&#39;，用注释符试图绕过简单的关键字过滤。
-所有这些请求都收到了相同的响应：302重定向，5字节的响应体。我的应用层防御生效了，将它们全部导向了无害的路径。
-05 对抗升级与封锁这位测试者显然没有放弃。不久后，他的行为触发了Cloudflare WAF的更高级别防御。
-我收到了系统生成的拦截通知，显示同一个IP因“提交SQL命令或畸形数据”被阻止访问。页面上显示着那段熟悉的封锁信息：“Sorry, you have been blocked…”
-此刻，我面临一个决策点。根据我设定的严格标准，他的所有尝试均未造成实际影响——没有服务中断、没有资源耗尽、没有数据泄露。
-然而，他的确遵循了我的规则：只针对公开API，没有攻击基础设施，且进行了真实的技术尝试。更重要的是，他的测试验证了我的防御体系是有效的。
-06 十元人民币的博弈经过权衡，我决定采取一个折中方案：发放10元人民币的“参与奖”。
-这笔钱背后的逻辑是多层次的。首先，它承认了测试者的努力，尽管这努力没有达到奖励标准。
-其次，它是一个明确的信号：我看到了你的行为，我欣赏按规则行事的测试者，但这样的测试水平还不够。
-第三，也是最重要的，这是一种安全博弈。无偿的测试可能让测试者感到“徒劳无功”，进而可能转向恶意攻击。小额报酬则维持了关系的平衡，减少了这种风险。
-与发放奖励同步，我在Cloudflare控制台拉黑了他所使用的VPN服务的整个ASN。这个决定同样基于清晰的逻辑：他的测试已被定性为低价值的自动化扫描，继续接收这类流量只会浪费我的日志存储和监控资源。
-07 技术复盘与防御验证回顾整个事件，从技术角度我得到了几个关键验证：
-我的 “静态页面+受保护后端”架构被证明是有效的。2000次前端页面请求没有对后端造成任何压力。
-WAF规则工作正常。所有攻击特征明显的请求都被准确识别和拦截。
-应用层的默认安全设置（返回302重定向）起到了最后防线的作用。即使请求绕过WAF，也未能造成实际损害。
-日志监控体系让我能够实时观察到攻击的发生和模式。没有这种可见性，我根本无法做出基于证据的决策。
-08 对独立开发者的启示这次经历让我对个人项目的安全建设有了更深刻的认识。
-明确的规则比高额奖金更重要。我花在完善漏洞定义和禁止条款上的时间，最终帮助我清晰地判断了测试结果。
-分层防御是必须的。没有单一的技术能解决所有问题，但WAF、应用层防护和监控的组合可以应对大多数情况。
-透明化处理安全事件可以建立信任。我决定公开这次事件的经过，既是为了记录，也是为了向未来的测试者展示：我是一个严肃、专业且公平的项目维护者。
-最后，我意识到安全是一个持续的过程，而非一次性的测试。这次悬赏计划只是一个开始，它让我了解了外部视角如何看待我的系统，也让我对真实的网络威胁有了直观感受。
-那十元人民币的参与奖尚未被领取，它静静地躺在我的账户里。但我觉得这笔钱花得值——它买来的不仅是几次测试，更是一堂关于网络安全的实战课，以及对一个独立开发者如何平衡开放与安全的深刻思考。
-]]></content>
-      <tags>
-        <tag>网络安全</tag>
-        <tag>漏洞悬赏</tag>
-        <tag>安全实战</tag>
-        <tag>安全复盘</tag>
-        <tag>Cloudflare</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《跨境网购小技巧：用PayPal绑定国内卡，锁定银行汇率》</title>
-    <url>/post/0000003/</url>
-    <content><![CDATA[我的 PayPal 使用手记：绑着工行卡，用着工行汇率，逛遍境网站前两天，我在一个国外网站上买了点东西。付款时，像往常一样，顺手点了那个熟悉的 PayPal 按钮。几秒钟后，手机“叮”一声，收据邮件就到了。看着截图里那笔 $2.00 USD 的交易，我突然觉得，是时候为这个跟了我这么多年的“支付搭档”写点什么了。
-对我来说，PayPal 不是什么遥不可及的东西，它就是一个帮我省事的 “中转站”。我把它和我用了很久的 工商银行信用卡 绑在一起。每次在那些语言半懂不懂、设计奇特的境外网站逛游时，只要看到结账处有它的 logo，我心里就稳了——我知道，又不用去翻那张实体卡了。
-“具体省了什么事？”
-首先，不用重复填表。我不需要在那里一栏一栏地填我的拼音地址、工行信用卡那长长的卡号、有效期和安全码。那些数字组合，在陌生的网站上填写总觉得有点心虚。用 PayPal，就是登录、确认、付款，完事。
-这里有个对我很重要的细节：在付款确认的最后一步，PayPal 会问我 “您希望使用何种货币完成付款？”。我永远选择 “使用工商银行的汇率完成兑换，并支付人民币”。这样一来，PayPal 只负责把交易指令和安全验证传过去，而真正的货币转换，是交给我的工行，以它们的实时汇率来结算的。最后我收到工行的账单，直接就是人民币金额，清清楚楚。
-像有一次我付了 ¥640 JPY，还有一次是 $4.88 USD，过程都一样流畅。我不用自己算汇率，安心让工行处理，账单出来一目了然。
-更重要的是，它让我觉得安全，恰恰是因为隔离了我的国内银行卡。我的工行卡信息不需要直接暴露给任何一个遥远的、不知名的商家，只在 PayPal 这里保管。这就像有个可靠的“中间人”，我用它和卖家打交道，而我的主力储蓄卡和更重要的账户完全不用参与。邮件的收据里总附着一句话：“这笔交易有问题吗？” 下面写着有 180 天 可以去解决争议。这话看着就让人安心，虽然我从来没用到过，但知道万一有问题，我不用直接去和海外商家扯皮，有个渠道能介入
-它也会很贴心地提前告诉我状态。比如有次授权了一笔 $1.00 USD 的预付款，邮件里就明确说“会显示为待处理”，让我知道工行卡里的钱还没正式划走，只是先占个额度。这种透明，我很喜欢。
-所以，我的个人心得很简单：这本质上就是一套 “中国银行卡 + 国际支付接口” 的组合拳。PayPal 充当了安全便捷的前端接口，而关键的金融后端（资金扣款和汇率转换）仍然是我信赖的工商银行在负责。如果你也喜欢时不时去国外的网站淘点特别的东西，这套组合真的能平滑地拆掉“跨境支付”这堵墙。它让我觉得，世界另一头的商品或服务，离我也就只是一个登录密码的距离——背后用的，还是我自己的那张旧卡，和我熟悉的银行汇率。
-它不是什么万能钥匙，但绝对是让一个普通中国用户，能更轻松、更安心、也更“精明”地探索境外网络消费的一个实用工具箱。
-]]></content>
-      <categories>
-        <category>paypal</category>
-        <category>跨境购物</category>
-      </categories>
-      <tags>
-        <tag>paypal</tag>
-        <tag>银行</tag>
-        <tag>跨境支付</tag>
-        <tag>支付安全</tag>
-        <tag>个人经验</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《边界审计：当亲密关系成为侦察现场》</title>
-    <url>/post/0000001/</url>
-    <content><![CDATA[《边界审计：当亲密关系成为侦察现场》一段感情出现问题，有时不是突然的断裂，而是一点一滴的觉察。某个瞬间你开始注意到，那些本应专属的称呼出现在了别处，本该完整的关注被分成了碎片。这不是怀疑的开始，而是认知的清醒——当亲密关系不再安全，有人选择追问，有人选择侦察。
-从模糊地带开始的觉察起初，一切都藏在细节里。他常提到的“朋友”，有着过于频繁的互动频率；他承诺的“保持距离”，在行动上始终模糊不清。最敏锐的觉察往往始于这些微小处，像白纸上的第一道折痕，提醒着事情已经不同。
-感情之外，另一条线索悄然浮现。一笔不算大的借款，承诺的还款时间一再延后。这不是简单的拖延，而是某种模式的体现——当亲密关系中出现无法兑现的语言，它往往不是孤例。于是在某个时刻，一个具体的日期被提议出来，模糊的承诺终于有了清晰的边界。他说：“还完了就互不相欠了。”这话说得随意，却意外地指明了某种可能的方向。
-当观察成为必要的策略发现第三者的存在后，最本能的反应或许是愤怒或对峙。但还有另一种选择：保持接触，冷静观察。这不是妥协，而是一种克制的侦察——通过持续的交流，真相的轮廓逐渐清晰。那些他从未主动透露的信息，在看似平常的对话中一点点浮现。
-这段关系中的三方，都以为自己握着完整的拼图。只有最清醒的那个人知道，每一片碎片的位置和意义。她听着第三者的倾诉，收集着那些被隐藏的时间线，拼凑出完整的故事版本。没有质问，没有戳穿，只是安静地收集着所有需要的信息。
-时机的选择与彻底的切割感情的世界里，时机往往比话语更有力量。她等待，观察着第三者情感投入的曲线，看着那份依赖日渐加深。在最投入的时刻，选择离开——没有争吵，没有解释，只是干脆的告别和彻底的消失。后来的挽回与追问，都留在了被删除的联系方式之外，成为了无回音的独白。
-与此同时，那笔借款也到了该结清的时候。约定的日期到来，转账完成，经济上的联系就此切断。数字的结清往往比情感的结算更加清晰——当最后款项到账，她知道这一部分已经彻底结束。
-完整的告别与重建的边界最后的操作简洁如程序指令：删除所有联系方式，抹去所有可见的连接。这不是冲动的决定，而是所有侦察完成后的必然操作。当感情中的信任已经透支，当关系变成需要不断审计的账目，最彻底的止损就是完整的退出。
-这段经历留下的不是怨恨，而是一套清晰的边界认知。她学会了如何在不安全的关系中保护自己，如何通过观察而非争吵来获取真相，如何在适当的时候做出彻底的切割。更重要的是，她明白了亲密关系中那些不容模糊的底线——当一段关系需要被审计，它本身就已经失去了继续的意义。
-如今回看，那场持续数月的观察与判断，其实是一场安静的自我救赎。她没有在混乱中迷失方向，反而在复杂的情感迷宫中，为自己找到了一条清晰的路。当最后一道边界被确立，失去的是一段不再健康的关系，获得的却是对自己的完全认知与保护能力。
-那些曾经模糊的地带，如今都有了明确的标识。而人生的下一段旅程，将带着这些清晰的边界，走向更明亮的地方——在那里，亲密无需审计，信任不必侦察。
-]]></content>
-      <categories>
-        <category>情感</category>
-        <category>爱情</category>
-      </categories>
-      <tags>
-        <tag>关系边界</tag>
-        <tag>情感止损</tag>
-        <tag>第一人称叙事</tag>
-        <tag>现代关系观察</tag>
-        <tag>情感纪实</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>《帷幕何时落下》《人生感慨》</title>
-    <url>/post/0000004/</url>
-    <content><![CDATA[帷幕何时落下最近总在想，人生这场戏的终场，会以怎样的方式谢幕？
-这念头的袭来，常常毫无预兆。可能是在某个冗长会议走神的瞬间，窗外阳光正好移过一片云；也可能是深夜关掉最后一盏灯，黑暗瞬间吞没房间的时刻。那句“是今天吗？明天吗？还是现在呢？”的追问，像背景音般在意识深处低回。
-舞台上的我们，总在不自觉地调整姿态，以适应台下那些流动的目光。赞许让人挺直腰背，嘲讽让人蜷缩防备。我们学会了精湛的表演，把最华美的桥段留给最多的观众，却很少问自己：如果观众席空无一人，这场戏，我还愿意这样演吗？
-最吊诡的真相在于，这出戏最忠实的观众，其实是我们自己。那些对嘲笑的恐惧、对赞赏的渴望，最终都内化成了自我审视的目光。我们既是演员，又是自己最严苛的评论家。
-而关于落幕——我想，或许重要的不是它何时发生，而是意识到它可能在任何时刻发生后，我们选择如何度过“现在”。是继续为变幻不定的观众调整台词，还是深吸一口气，说出那句搁置已久、真正属于自己的独白？
-帷幕终将落下，这是唯一的确切。而在它落下之前，聚光灯下这段或长或短的时间，终究是我们自己说了算的。当你看清了观众席的虚妄与无常，或许才能真正开始，为自己而演。
-]]></content>
-      <tags>
-        <tag>生命思考</tag>
-        <tag>终场未知</tag>
-        <tag>散文随笔</tag>
-        <tag>人生感悟</tag>
-        <tag>帷幕落下</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Ubuntu上传文件夹到FTP服务器指南</title>
-    <url>/post/0000005/</url>
-    <content><![CDATA[
-本文介绍使用lftp工具在Ubuntu系统中高效上传文件夹到FTP服务器的方法，通过mirror命令实现智能增量同步，适合日志备份、网站部署等场景。
-
-🛠️ 准备工作1. 安装lftp工具sudo apt update &amp;&amp; sudo apt install lftp -y
-2. 确认本地文件夹路径ls -ld &#x2F;path&#x2F;to&#x2F;your&#x2F;local_folder  # 替换为你的实际路径
-
-📤 核心上传命令lftp -u USERNAME,PASSWORD ftp://SERVER_IP -e “mirror -R –verbose –parallel&#x3D;3 LOCAL_PATH REMOTE_PATH ; quit”
-参数详解：
-
-
-参数
-说明
-
-
-
--R
-反向镜像（上传模式）
-
-
---verbose
-显示详细传输日志
-
-
---parallel=3
-启用3线程并行传输
-
-
-LOCAL_PATH
-本地文件夹绝对路径
-
-
-REMOTE_PATH
-服务器目标路径（/表示根目录）
-
-
-
-🧪 实用示例案例：上传Nginx日志到FTP服务器lftp -u ftpuser,StrongPassword123 ftp://192.168.0.210 -e “mirror -R &#x2F;var&#x2F;log&#x2F;nginx&#x2F; &#x2F;backups&#x2F;nginx_logs&#x2F; ; quit”
-效果说明：
-将本地 /var/log/nginx/ 所有内容
-递归上传至服务器 /backups/nginx_logs/ 目录
-自动跳过已存在且未修改的文件
-
-
-⚠️ 注意事项
-路径规范
-
-本地路径使用绝对路径（以/开头）
-服务器路径开头需有/（根目录需写为/）
-
-
-连接问题排查
-测试FTP连接lftp -u user,pass ftp://server.ip
-
-ls &#x2F;quit
-
-
-高级选项
-–delete       # 同步删除服务器多余文件–only-newer   # 仅传输更新文件-x “*.tmp”     # 排除特定文件类型
-
-
-
-
-
-通过lftp mirror命令，您已掌握高效可靠的文件夹上传方案。当处理TB级数据时，建议添加--parallel=10参数加速传输，更多技巧请使用man lftp查看手册。
-
-主要优化点：
-视觉增强
-
-添加emoji图标和封面图占位符
-使用表格展示参数说明
-增加代码块语法高亮
-添加标签和分类系统
-
-
-内容增强
-
-添加连接测试方法
-包含错误处理建议
-提供SSH密钥认证方案
-添加定时任务配置指南
-包含文件排除等高级参数
-
-
-安全性改进
-
-示例中使用密码占位符（避免真实密码暴露）
-推荐使用环境变量传递凭证
-增加SFTP加密传输方案
-
-
-实用功能
-
-增量同步说明
-并行传输配置
-自动日期目录生成
-日志详细模式开启
-
-
-
-]]></content>
-      <categories>
-        <category>服务器运维</category>
-        <category>Ubuntu</category>
-        <category>Linux</category>
-      </categories>
-      <tags>
-        <tag>Ubuntu教程</tag>
-        <tag>FTP传输</tag>
-        <tag>服务器管理</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>vs2022报错rc1015解决方案</title>
-    <url>/post/0000006/</url>
-    <content><![CDATA[解决 Visual Studio 2022 报错 RC1015 的指南🛠️ Visual Studio 2022 报错 RC1015 解决方案当在 Visual Studio 2022 中选择”添加资源”时出现 RC1015 错误（无法打开包含文件 winres.h），请按顺序尝试以下方法：
-
-✅ 解决方案步骤1. 检查 Windows SDK 版本
-确认已安装与项目兼容的 Windows SDK
-通过 Visual Studio Installer → 修改 → 单个组件
-检查并安装正确的 SDK 版本（如 10.0.19041+）
-
-2. 更新开发工具集
-安装最新的 MFC 组件
-更新 MSVC 工具集（最新版本）
-在 VS Installer 的”工作负载”中勾选：
-使用 C++ 的桌面开发
-确保包含 MFC 和 ATL 支持
-
-
-
-3. 添加系统环境变量
-打开系统属性 → 高级 → 环境变量
-
-在 系统变量 中添加以下路径（根据实际安装位置调整版本号）：
-INCLUDE &#x3D; C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\umINCLUDE &#x3D; C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared或path-&gt;新建-&gt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\sharedpath-&gt;新建-&gt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um
-
-重启系统使变量生效
-
-
-4. 配置项目包含目录
-在解决方案资源管理器 → 右键项目 → 属性
-
-导航路径：配置属性 → VC++ 目录 → 包含目录
-
-添加 SDK 路径（示例）：
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\umC:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared
-
-点击 应用 → 确定 保存配置
-
-
-
-⚠️ 注意事项
-路径版本号需与实际安装的 SDK 版本一致
-
-64位系统建议同时检查以下路径：
-C:\Program Files\Windows Kits\10\Include...
-
-操作完成后 重新生成解决方案 (Ctrl+Shift+B)
-
-
-
-💡 提示：通过 开始菜单 → Windows SDK 文件夹中的 Windows SDK 命令行工具 可快速验证 SDK 安装状态。
-
-
-
-
-Chatbox AI
-
-]]></content>
-      <categories>
-        <category>windows</category>
-        <category>系统报错</category>
-      </categories>
-      <tags>
-        <tag>开发环境搭建</tag>
-        <tag>-vs2022</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>碧蓝航线设置自定义教程</title>
-    <url>/post/0000007/</url>
-    <content><![CDATA[碧蓝航线本地化文件修改教程本文介绍两种修改《碧蓝航线》游戏本地化文件的方法，通过将文件中的 false 改为 true 以启用特定功能。请确保在操作前备份重要数据，并谨慎操作，以免影响游戏正常运行。
-
-方法一：使用 Shizuku 和 MT 管理器（推荐）这种方法利用 Shizuku 授权 MT 管理器访问系统文件，适合有一定动手能力的用户。
-📦 准备工作
-下载应用：
-
-Shizuku：从官方渠道下载（如 GitHub 或应用商店）
-MT 管理器：从应用商店或官网下载
-
-
-开启开发者选项（如果未开启）：
-
-打开手机设置，进入”关于手机”
-连续点击”版本号”多次，直到提示”开发者选项已开启”
-
-
-
-📝 操作步骤
-启用 ADB 调试：
-
-返回设置，进入”开发者选项”
-找到”USB 调试”或”ADB 调试”，打开开关
-
-
-启动 Shizuku 并连接 ADB：
-
-打开 Shizuku 应用，选择”通过 ADB 连接”
-在开发者选项中查看”无线调试”或”网络 ADB”地址，例如 192.168.1.13:5555
-在 Shizuku 中输入该地址，点击连接
-手机会弹出授权提示，选择”始终允许”
-
-
-授权 MT 管理器：
-
-在 Shizuku 中进入”应用授权”列表
-找到 MT 管理器，打开其授权开关
-
-
-修改游戏文件：
-
-打开 MT 管理器，导航至以下路径：/android/data/com.bilibili.azurlane/files/
-找到以 localization 开头的文件（如 localization.txt）
-长按文件，选择”文本编辑”打开
-将文件中的 false 修改为 true
-保存并退出
-
-
-
-
-方法二：使用 MT 管理器和手机自带文件管理器这种方法通过复制文件到可访问目录进行修改，无需 Shizuku，但步骤稍多。
-📦 准备工作
-下载并安装 MT 管理器
-
-📝 操作步骤
-复制游戏文件到下载目录：
-
-打开手机自带文件管理器，进入以下路径：/android/data/com.bilibili.azurlane/files/
-找到以 localization 开头的文件，长按复制
-粘贴到手机下载目录（通常为 /storage/emulated/0/Download/）
-
-
-使用 MT 管理器修改文件：
-
-打开 MT 管理器，在侧边栏进入下载目录
-找到刚复制的 localization 文件
-用文本编辑器打开，将 false 改为 true
-保存修改
-
-
-覆盖原文件：
-
-返回手机自带文件管理器
-将修改后的文件从下载目录复制回原路径：/android/data/com.bilibili.azurlane/files/
-系统提示覆盖时，确认”覆盖”即可
-
-
-
-
-⚠️ 注意事项与常见问题🔒 安全性提醒
-备份原文件：修改前建议备份原文件，以防操作失误
-游戏状态：操作时请确保游戏已关闭，避免文件占用导致失败
-风险提示：修改游戏文件可能违反游戏条款，请仅用于个人学习
-
-🔧 常见问题解决
-权限问题：
-
-方法一中若 Shizuku 连接失败，请检查：
-ADB 调试是否开启
-手机与电脑是否在同一网络（如使用无线 ADB）
-
-
-
-
-文件找不到：
-
-确保游戏已安装且路径正确
-部分手机可能需要授权访问 Android&#x2F;data 文件夹
-
-
-修改无效：
-
-确保修改后保存并覆盖成功
-重启游戏查看效果
-
-
-
-
-📌 总结
-
-
-方法
-优点
-缺点
-适合人群
-
-
-
-方法一
-直接修改，步骤简单
-需要配置 Shizuku
-熟悉 ADB 调试的用户
-
-
-方法二
-无需额外工具
-步骤较多，需要复制文件
-普通用户
-
-
-建议：如果熟悉开发者选项操作，推荐使用方法一；如果不想配置额外工具，可以使用方法二。
-
-
-免责声明：本教程仅供技术交流学习使用，修改游戏文件可能存在风险，请遵守游戏用户协议。因使用本教程造成的任何问题，作者不承担相关责任。
-
-如有疑问或遇到问题，欢迎在评论区留言讨论。
-]]></content>
-      <categories>
-        <category>游戏教程</category>
-      </categories>
-      <tags>
-        <tag>碧蓝航线</tag>
-        <tag>游戏设置</tag>
-        <tag>安卓教程</tag>
-        <tag>Shizuku</tag>
-        <tag>ADB调试</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>小米新机体验</title>
-    <url>/post/0000009/</url>
-    <content><![CDATA[小手一点,小米到手(≧∀≦)ゞ你好呀，欢迎点击本文章本篇文章是为了记录我在TB网购小米手机的经过而诞生的哦
-在我看着手上的手机日渐卡顿，萌生了换手机的想法，于是便向AI提问“我想用xxx预算购买一台小米手机，你有什么推荐嘛”，当我问完时，AI给出的回复像潮水一样向我涌来我在这众多的答案中，找到了一款极具性价比的手机，它就是Redmi Troub4!你敢想象嘛，16+512的配置才1611￥!有图有真相
-]]></content>
-      <categories>
-        <category>生活记录</category>
-      </categories>
-      <tags>
-        <tag>手机</tag>
-        <tag>网购</tag>
-        <tag>生活记录</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>思域汽车漏电修车记录</title>
-    <url>/post/0000008/</url>
-    <content><![CDATA[记录一辆2021年9代思域29号保险后端线路漏电故障，故障如下：
-关闭所有车门并上锁情况下，车辆静放两三天后出现电瓶电压降至12v以下，初步以为是电瓶损坏，更换电瓶后故障依旧，开始排查整车其他线路，遂发现为29号保险丝拔出后故障消失，按照原车维修手册查明后端线路，发现是汽车导航出现漏电情况，经过简单维修，故障消失，维修总过程（包括静置时间）耗时4天，维修结束！
-本次记录到此结束，记录员：挽着红月缓缓走
-]]></content>
-      <categories>
-        <category>维修记录</category>
-      </categories>
-      <tags>
-        <tag>维修</tag>
-        <tag>思域</tag>
-        <tag>汽修</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>一场事先宣告的退场：当爱已成侦察</title>
-    <url>/post/0000010/</url>
-    <content><![CDATA[在这段关系中，一切始于屏幕两端温暖的连接。主角与伴侣因缘际会在网络相识，最初的时光里，文字承载着彼此的关心与喜悦，构筑起一座看似坚固的情感城池。然而，任何稳固的关系都始于细小的裂隙——主角逐渐察觉到，那些伴侣屏幕亮起时下意识的躲避、对话中偶然提及却无法深究的名字、以及某些超越寻常友情的亲昵称谓，都像无声的潮水，悄然侵蚀着信任的岸基。
-察觉到异样的主角，曾选择以信任为基石进行沟通。伴侣将一切解释为“普通网友”的交往，并许下了保持距离的承诺。双方甚至以一场充满仪式感的“拉勾”，试图将这份承诺锚定。可惜，语言的重量有时轻如鸿毛。不久后，主角便再次撞见伴侣与另一位被称为“第三者”的网友，使用着寓意深长的情侣头像，日常的分享与问候密集得如同树藤交织。
-面对质问，伴侣的回应充满了艰难的撕扯，他诉说着“你们都对我很重要”的迷茫，仿佛站在一座独木桥中央，两端都是他害怕失去的风景。在主角坚定而不容回避的目光下，伴侣最终不情愿地向第三者发送了划清界限的信息，并更换了头像。风波似乎暂歇，主角尝试与伴侣深入探讨“朋友”与“恋人”之间那条应有的边界，试图修复规则的框架。然而，伴侣的回应总像蒙着一层雾，含糊其辞，试图将深刻的问题消解于无形。
-真正的转折，发生在主角决定直面迷雾核心的时刻。他没有选择在情绪的泥潭中挣扎，而是进行了一场冷静的“侦察”。在一个平静的夜晚，主角以一种近乎透明的理性，直接联系上了那位第三者。屏幕两端，展开的不是狗血的争执，而是一场逻辑清晰、步步为营的对话。主角像一位沉稳的审问者，又像一位收集证据的侦探，通过几个关键问题，便让完整的真相水落石出：伴侣与第三者之间，早已是明确的恋人关系，且第三者从头到尾都知晓主角的存在。在这场对话中，主角展现出一种冰冷的精准，这种绝对的冷静，本身就成为对谎言最彻底的审判。
-随之而来的最终谈话，充满了尘埃落定前的寂静。伴侣终于承认了自己周旋于两人之间的行为，痛苦地坦白自己深陷于两难的选择，无法割舍任何一方，因而被巨大的迷茫与自我否定吞噬。他的世界像一间堆满了杂物的房间，找不到出路。
-听完所有交织着痛苦与辩解的话语后，主角像一位看完所有证据的法官，给出了最终的判决。他的声音平静而清晰：“我们结束恋人的关系吧。”这句话没有愤怒，没有指责，却像一块巨石落入终于沉寂的深潭，宣告了所有波澜的终结。他提出了一个新的方案：退回到朋友的位置。
-伴侣在长久的沉默后，接受了这个结局。他或许终于明白，有些桥，无法同时通往两个方向。
-故事就这样走到了尾声。主角主动终结了一场早已偏离航线的旅程，并以一种不可思议的冷静与魄力，重新绘制了彼此的地图。他们从亲密纠缠的恋人，退回到了两个可以平静交谈的坐标。那些热烈的情感、甜蜜的誓言与心碎的欺骗，都悄然褪色，封存为一段过往的叙事。
-这不仅仅是一个关于背叛与离开的故事。它更是一个关于个人主权的宣言：即使在最情感化的领域，理性与尊严依然可以成为最高的准则。主角用他的行动证明，真正的强大，有时并非在于执意拥有，而在于有勇气清醒地判断，并有能力果断地重建秩序。当爱情的剧本写满谎言，最好的回应，或许就是为自己撰写一个干净利落的新结局。
-]]></content>
-      <categories>
-        <category>情感</category>
-        <category>爱情</category>
-      </categories>
-      <tags>
-        <tag>情感</tag>
-        <tag>情感背叛</tag>
-        <tag>边界感</tag>
-        <tag>关系中的谎言</tag>
-        <tag>第三者</tag>
-        <tag>第一人称叙述[](https://)</tag>
-        <tag>关系启示录</tag>
-        <tag>情感主权</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>域名解析异常：DNSSEC 起了什么作用？</title>
-    <url>/post/DNSSEC/</url>
-    <content><![CDATA[前言事情是这样的：
-这得从我购买一个域名说起。我先去域名注册商挑选一个喜欢的域名，左挑右挑，发现不是已经被购买，就是高级域名（也就是高价值域名，通常都比较贵）。挑选并购买完成后，我第一时间将 NS 修改为我在 Cloudflare 分配到的 NS 地址。在 Cloudflare 等了一会儿，终于显示已完成。随后，我按照《HEXO 博客搭建指南》的教程将博客托管到 GitHub Pages，并在 Cloudflare 的 DNS 设置中，将我的子域名通过 CNAME 指向 GitHub Pages 地址。
-错误排查一切都结束了吗？当然不是，如果这么顺利，也就不会有这篇文章了，哈哈。
-等了几分钟后，我就访问了一下域名，结果提示的是 DNS_PROBE_FINISHED_NXDOMAIN。这个错误码的含义是：浏览器完成了 DNS 查询，但 DNS 服务器明确返回“该域名不存在”。一般来说，造成这种情况的原因有很多，例如：网址拼写错误（当然我不会犯这种错误）、域名未注册、已过期或被暂停、DNS 记录未配置或配置错误、DNS 缓存或传播问题、本地 DNS &#x2F;网络配置问题，以及 DNSSEC 配置问题等。
-刚开始我还以为是 CNAME 配置的问题，检查了一下，发现并没有错误；随后我又检查了 Pages 的配置，也没有发现问题。此时我忽然想到，难道是 DNS 传播问题吗？于是我去在线工具查看传播状态，一看全部都是 ❌，我瞬间意识到问题大概出在 DNS 层面。即使我之后更换了 DNS 地址，情况依然没有改善。
-解决方案我想到了 DNSSEC。这个技术的核心目标，是确保 DNS 响应的真实性和完整性，防止 DNS 欺骗和篡改。它通过数字签名，把域名解析链路上的数据校验串联起来，让解析结果更可信。虽然它并不是直接“解决所有 DNS 异常”的万能钥匙，但在排查这类问题时，它的确能帮助我们确认是否存在 DNS 数据完整性或校验状态异常。
-本次的关键点在于：我先确认了域名解析状态，再检查了 DNS 传播结果，最后意识到 DNSSEC 相关配置也需要同步到注册商。于是，我把 Cloudflare 的 DNSSEC 相关设置手动同步到了域名注册商，成功开启了这个功能。随后我再次测试传播，解析状态逐渐恢复正常，最终全部都解析完成了。再用浏览器访问时，页面已经完美显示为我想要的效果。
-如果各位想了解如何优化网站访问速度，可以看看我的另一篇文章《Hexo 博客搭建指南》。如果你也想了解 DNSSEC 该怎么配置，欢迎在评论区留言，或者直接发到我的邮箱。收到催更后，我会第一时间更新哦！
-]]></content>
-      <tags>
-        <tag>DNSSEC</tag>
-        <tag>DNS</tag>
-        <tag>域名</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>车机的“幽灵电流”：一场间歇性漏电的深度调查 思域汽车漏电</title>
-    <url>/post/0000011/</url>
-    <content><![CDATA[本车车机的“幽灵电流”：一场间歇性漏电的深度调查序幕：重现的“幽灵”我的思域再次陷入了尴尬的境地——电瓶在毫无征兆的情况下彻底耗尽。之所以说“再次”，是因为同样的症状在数月前已经上演过一次。那一次，在束手无策之际，我尝试了最原始的方法：拔插了一次车机的主电源插头。随后，故障竟神奇地“消失”了，车辆恢复正常，我便将其归为一次难以解释的偶发事件，没有深究。
-然而，当“幽灵”在同一个地方第二次现身时，我明白，偶然的背后必然存在着必然。这次，我决定不再与它妥协，必须揭开这个本车系统为何会周期性“吸血”的真相。
-第一章：锁定嫌疑范围车辆无法启动，首要任务是测量蓄电池的静态放电电流。当万用表串联进电路时，一个清晰的信号出现了：锁车休眠后，整车的待机电流远超正常范围（通常应小于50mA）。初步的排查方法朴素但有效：逐一拔除保险丝。当拔掉涉及信息娱乐系统的保险丝时，万用表上异常的数字瞬间归复平静。
-证据确凿，问题就出在车机系统及相关电路上。一个重要的前提是：这套出现故障的车机，是车辆本车配置，并非后期加装。 这排除了安装不当等常见诱因，将问题的根源指向了设备本身、线束或原车电路的集成逻辑。
-第二章：迷雾中的电压异常为了深入问题，我拆下了车机，直面其后部复杂的本车线束。我的第一个目标是找到受点火钥匙控制的ACC电源线，理论上它应在钥匙关闭时电压为零。
-测量结果却带来了第一个谜团。在主要的电源插头（我们称为一号插头）上，我发现有一条线，在整车休眠后依然稳定地带有8.2V至8.6V的电压，而在启动瞬间，这个电压会跃升至9V以上。它既不是12V的常火，也不是0V的ACC或地线，这个“中间值”显得格格不入。
-随后，我在另一个较小的插头（二号插头）上找到了符合ACC特征（关钥0V，开钥12V）的线路。但同时，一个更令人费解的现象出现了：在二号插头上，存在另一条线，无论钥匙处于何种状态，其电压都恒定在11.5V至12V之间，与蓄电池电压几乎完全同步。
-一条是身份不明的“8V幽灵线”，一条是永不休息的“12V常备线”。它们的存在，开始让我怀疑本车车机的供电与唤醒逻辑是否与我认知中的简单模式不同。
-第三章：动态的破坏力理论上的异常，需要用动态数据来验证其危害。我将万用表调至电流档，直接串联在蓄电池回路中，观察车辆完全休眠后的真实电流。
-景象令人吃惊。所谓的“漏电”并非一个稳定的微小数值，而是一个在1.74安培到2.16安培之间剧烈跳动、极不稳定的脉冲式电流。这意味着，在车辆静默的夜晚，有一个模块正在间歇性地全力工作，其功耗相当于点亮一组长功率的灯泡。这完全解释了蓄电池何以在短时间内被“抽干”。
-更重要的是，这个“跳动”的特性，为第一次故障的“拔插恢复”现象提供了完美的注脚。剧烈的电流波动，极有可能源于某个高电阻的、不稳定的连接点（例如氧化或虚接的插针）。 当我第一次无意中拔插车机插头时，物理动作很可能暂时清除了这个接触点的氧化膜，恢复了良好的导通性，使得异常电流通路暂时断开，故障因此表现为“消失”。然而，只要根本问题还在，随着时间的推移和新的氧化，高电阻点会再次形成，幽灵便如约归来。
-第四章：决定性证据与真相拼图最关键的突破，来自于对那根“12V常备线”的终极追问。如果它只是一个普通的信号线，为何电压与主电源如此紧密？我用万用表的电阻档，测量了这条线与已知的蓄电池常火线之间的阻值。
-结果一锤定音：电阻显示为0.01欧姆，这意味着二者在电气上直接短路，近乎是同一根导线。
-所有的线索在此刻串联成清晰的故障链条：
-
-硬件层的故障基底：由于本车线束的潜在缺陷、长期振动导致的磨损或元器件失效，车机的唤醒控制线与车辆的常火电源线发生了短路。这条线从设计上的“信号线”，变成了事实上的“第二根常火线”。
-系统层的逻辑混乱：本车车机内部的控制逻辑，依赖于唤醒线的信号状态来判断是否进入深度休眠。当这条线被意外地永久置为高电压（12V）后，车机的休眠逻辑可能被扰乱或旁路。其内部的某个或某些模块（如主处理器、音频功放或网络模块）在ACC断电后，误以为自己仍被要求保持待命或低功耗运行状态，从而持续从这条短路的路径上汲取工作电流。
-物理层的症状放大：短路点本身或沿途的插接件存在接触不良。当故障模块试图通过这个不良连接点抽取电流时，便产生了剧烈波动的接触电阻，直观表现为 1.7A至2.2A之间的跳动电流。这个接触点，也正是“拔插操作”能产生暂时疗效的病灶所在。
-综合表现——间歇性瘫痪：这是一个由“永久性短路”与“间歇性接触不良”耦合作用产生的复杂故障。它表现出迷惑性的间歇特征：接触极差时，电流通路中断，故障不明显；接触恢复时，大电流漏电发生；外力拔插暂时改善接触，故障似乎“痊愈”。但核心的短路问题始终存在，伺机而动。
-
-终章：启示录这次对本车车机“幽灵电流”的追踪，远不止于解决一次车辆故障。它更像一次对现代汽车复杂电气系统的病理学解剖，揭示了几个深刻的事实：
-
-集成度的双刃剑：高度集成的系统，在提供便利的同时，也意味着故障可能源于更深层、更隐蔽的软硬件交互逻辑，排查需要系统性的思维。
-“间歇性”是表象，而非本质：最令人头疼的偶发故障，背后往往是“恒定故障源”与“可变条件”的共同作用。锁定那个“恒定源”（本例中的短路），是破局的关键。
-数据胜过直觉：面对电气故障，万用表提供的电压、电流、电阻数据，是比任何经验猜想都更可靠的向导。从静态的电压异常，到动态的电流跳动，再到决定性的电阻测量，每一步推论都建立在坚实的测量数据之上。
-
-这场与“幽灵”的较量，最终结束于对故障机理的完全洞察。问题的根源，并非简单的元器件损坏，而是本车系统中一个意料之外的层级化故障：物理层的线束短路，触发了系统层的电源逻辑错乱，最终通过一个不稳定的连接点，暴露为足以击垮蓄电池的剧烈动态漏电。
-]]></content>
-      <tags>
-        <tag>汽车电子</tag>
-        <tag>故障诊断</tag>
-        <tag>间歇性故障</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>光猫桥接后租期一过就断网：ITMS 未注册背后的真相</title>
-    <url>/post/ITMS/</url>
-    <content><![CDATA[事情起因事情起因是这样的，在凌晨三点多，睡醒了下意识看了眼手机，在wifi图标上有一个显眼的感叹号，点开微信一看，提示说当前网络无法上网请检查连接
-看到这么多证据都指向网络问题，我看了眼路由器的指示灯，发现是黄色故障灯，心里一紧，打开路由器后台看到代表网络的地球图标那条线上有一个红色叉叉,然后看了眼WAN口信息，拨号失败，我就重启了一下光猫与路由器，等了几分钟，指示灯还是黄色，看了眼光猫的PON灯常亮，也就代表着光纤没问题，我思考了一会
-登录光猫后台决定上光猫后台看看，将路由器的IP改为静态IP，改为了192.168.1.x，这样子相当于临时搭建了一座桥，方便进入光猫后台查看各项信息，刚开始我没发现问题，原因是刚睡醒有点不太清醒，导致略过一些信息。当时我就疑惑了，没问题吗？ 不可能！经验告诉我，一定是在光猫这边的问题，我仔仔细细看了一遍，发现除了光纤的收发值有点小异常，在该项下面显眼的写着ITMS未注册，经验告诉我，问题就是这个了
-知识科普我来科普一下，ITMS是光猫的一个远程管理系统功能，专门用于运营商的远程管理，调整配置，监控链路状态等功能，ITMS未注册意味着光猫无法与远程管理系统通信，导致触发了一些规则，光猫在ITMS未注册状态下，会触发本地的数据面策略锁，拒绝转发所有去往Internet方向的数据帧。怎么解决的呢？我的解决方法如下：将网络链路从桥接改为了路由模式，这一步是让光猫与机房重新通信获取一个新的ITMS配置与新的地址租期，这样子相当于重置了地址租期，然后再改回桥接让路由器进行拨号上网。
-原理总结总结一下：注意哦，改模式前建议先把当前配置页面截图，避免误操作后忘记原参数哦。桥接模式下，光猫的管理进程会因CPU空闲而被系统调度器“冷冻”，导致ITMS心跳丢失。恰好与DHCP租期和OLT会话超时同步。切换至路由模式强制唤醒了TR-069进程并触发了ITMS重新注册，改回桥接后保留了新的租期状态，从而避开了原故障窗口。问题解决啦，希望本次凌晨三点爬起来的网络运维，能给你们带来一点有用的经验
-]]></content>
-      <tags>
-        <tag>网络运维</tag>
-        <tag>光猫</tag>
-        <tag>桥接</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>BOC Debit Card Guide 2026: 无业状态成功申请中行社保卡金融账户实录</title>
-    <url>/post/get-boc-debit-card/</url>
-    <content><![CDATA[
-💡 阅读提示与免责声明：本文仅为作者 2026 年在无业状态下申请中国银行（BOC）社保卡金融账户的个人经历分享，不构成任何业务办理指导。银行政策与社保规定因地而异且随时可能调整，不保证他人能成功复刻。办理前请务必致电当地中国银行（95566）或社保局确认最新政策。据此操作，风险自担。
-
-
-背景：无业状态下的开卡需求分享一下我今年在无业状态下，尝试申请中国银行借记卡的真实经历。
-最初，我直接前往了一家中行线下网点，向前台工作人员如实说明了我目前的工作情况与家庭住址等信息，以配合银行进行 KYC（了解你的客户）身份审查。我非常理解并支持这一流程，这不仅是银行合规的要求，更是为了保障我们的资金安全，从源头上防范电信网络诈骗。
-然而，由于我目前处于无业状态，无法提供常规的工资流水与社保缴费记录，最终未能通过该网点针对普通借记卡的尽职调查（KYC）审核，开卡申请被婉拒。
-转折：通过“社保卡金融功能”曲线开卡在普通借记卡申请受阻后，我进行了进一步了解。作为正常参保人员（已缴纳居民医保），我了解到：带有金融功能的第三代社保卡，其开卡审核逻辑与普通借记卡有所不同。只要具备真实的参保身份，就可以通过正规渠道申请。
-于是，我转变了思路，通过本市官方的“人社服务”平台（APP&#x2F;小程序），在线提交了中行社保卡的申领请求。整个过程非常顺畅，仅需上传必要的个人身份信息进行核验。
-实操：线下网点即时制卡与激活提交线上申请后，我很快收到了通知短信。短信内容提示：请携带本人身份证，前往中国银行支持“即时制卡”的网点进行实体卡制作与激活。
-我查询了地图，发现之前去过的那家网点恰好支持该业务。再次进入网点后，流程非常高效：
-
-向前台工作人员说明来意（已线上申请社保卡，需线下制卡激活）。
-在柜台出示身份证，工作人员核对信息后，现场完成了社保卡的物理制卡。
-随后，工作人员同步为我激活了该卡的金融账户功能，并指导我设置了密码。
-
-至此，我顺利拥有了第一张中国银行借记卡（社保卡金融账户），可用于日常的转账、消费等金融活动。
-
-⚖️ 完整免责声明 (Full Disclaimer)
-内容性质：本文所有内容均基于作者（2026年）的个人真实经历与主观总结，仅供个人经验分享与交流参考。
-非专业建议：本文不构成任何性质的金融、法律、行政或业务办理指导。作者并非中国银行或社会保障部门的工作人员，不具备相关专业资质。
-政策时效与地域差异：银行业务规则（如开卡审核标准、尽职调查尺度）及社保卡申领政策具有极强的时效性和地域性。各地社保局及中国银行各分支机构的具体执行标准和政策可能会随时调整。本文所述流程及结果不代表普遍情况，也不保证其他读者能够完全复刻相同结果。
-风险自担：读者在参考本文内容进行任何业务办理前，务必自行向当地社会保障部门或中国银行官方客服（95566）及具体网点进行核实。因参考本文内容而导致的任何业务办理失败、时间延误、经济损失或其他不良后果，作者不承担任何直接或间接的法律责任。
-非官方立场：本文提及的“中国银行（BOC）”及相关社保业务，仅为客观描述个人经历，不代表任何官方立场，亦与相关机构无利益关联。
-
-]]></content>
-      <tags>
-        <tag>BOC</tag>
-        <tag>中国银行</tag>
-        <tag>社保卡</tag>
-        <tag>金融科普</tag>
-        <tag>日常分享</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Hexo博客搭建指南</title>
-    <url>/post/hexo-blog-setup-guide/</url>
-    <content><![CDATA[本小站也运行了1.8年，659天了，是时候介绍一下我的博客是怎么搭建的，为什么选这个框架了。
-建站初衷选择搭建博客是因为我想要一个属于自己的空间，记录一下生活琐事与学习时的笔记并分享一些我踩过的坑与解决办法。
-初探wordpress重量级框架的烦恼刚开始我选择的是本地服务器加wordpress博客框架，简称WP，但是WP的搭建过程比较复杂，首先下载WP的框架加MYSQL数据库，然后配置PHP环境，最后设置域名解析与端口映射，整个配置过程花了我 2 个小时。完成后我发现了一个奇怪的问题：通过域名访问时，会被强制带上端口号，导致访问报错。排查后发现是重定向配置的问题，修改 NGINX 配置文件后得以解决。虽然本地访问 WP 后台一切正常，但切换到域名访问时依然很慢，甚至偶尔打不开。后面我就查询了一下Cloudflare tunnel的相关文档，发现 Tunnel 虽然好用，但配合本地运行沉重的 WordPress（PHP+MySQL）会导致资源占用过高且动态内容难以缓存，索性放弃了 WP，开始寻找一些轻量级的博客框架，最好是静态的。
-邂逅HEXO经过关键词搜索，我找到了hexo,经过上手使用还挺不错，hexo是一个静态博客框架，使用nodejs开发的，安装起来也很简单，配置也很简单，最重要的是它是静态的，不需要数据库支持，直接生成静态文件就可以了。
-部署到github pages只不过呢后面我追求更快的速度和不想维护服务器就看到了hexo可以部署到github pages上面，我顿时一喜：太好了！于是我根据相关教程配置了github的上传插件与配置文件，成功部署到了github pages上面，只不过这个方案还是存在弊端，就是访问速度不太稳定，会不定时的阻断，我查了相关文档配置上了CF的CDN服务，解决了这个问题，稳定了访问速度，经过一段时间使用，发现好像速度还是不太满意，我就在想了，这难道是极限了吗？我发现CF有很多功能我都没有用上，其中提升速度最强的功能就是缓存规则，这个功能是让访问的资源存在CF的全球众多CDN中，保证了资源的访问速度，只不过如果将文章也长时间缓存的话，文章更新后就不能及时看到新文章了，所以我就只配置了图片与一些大文件的长缓存，再把图片压缩成webp格式，既保证了速度也能及时看见新文章，将访问速度从平均8s的加载降低到了平均2.7s,提升了5.3s,这个速度已经是现有条件的最好选择了，好啦本次搭建与优化就到这里啦！
-结语顺便一提我用的主题是solitude哦，如果各位朋友还有什么问题可以发到我邮箱(mail@delishahk.com)哦，我会及时回复并解决问题哒，谢谢阅读
-]]></content>
-      <tags>
-        <tag>笔记</tag>
-        <tag>hexo</tag>
-        <tag>cloudflare</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>你想查询WHOIS？这是我的RDAP方案</title>
-    <url>/post/rdap-whois-api/</url>
-    <content><![CDATA[既然你点击了这篇文章，肯定是对标题内容感兴趣的吧！让我给你介绍一下，我是怎么搭建RDAP以及为什么搭建。
-事情起因是我在给AI发布查询域名有效期以及域名信息的时候，总感觉差点意思，我就在想要不要自己搭建一个whois查询API呢？我就开始寻找一些支持无服务器部署的项目，因为服务器的成本是一笔不小的支出，所以才寻找相关项目绝对不是因为没钱，嘿嘿,后面经过在github一顿翻找，找到了jakejarvis的rdapper项目，该项目支持RDAP与whois双支持，但是无服务器部署不支持whois，所以只要支持RDAP查询的域名都能查询，除了一些小众域名与一些国家级域名(ccTLD)不支持外都可以！RDAP现支持**1000+**域名后缀，不支持后缀示例如下：.de（德国）、.cn（中国）、.us（美国）、.jp（日本）、.it（意大利）、.es（西班牙）、.mx（墨西哥），可以期待一下，后续应该支持的。
-讲了这么多是时候解释我的API地址啦，API介绍页是https://whoiscx.delishahk.com,该介绍页支持输入域名与URL查询，高级玩家可以试试API调用，我来介绍一下API格式https://whoiscx.delishahk.com/api/?whois=查询的域名或URL，返回的数据如下：
-你还真希望我贴一长串的数据啊？麻烦去介绍页看看吧，嘿嘿，我选用cloudflare workers作为运行底座，实现高缓存加高可用，保证每次调用实现99%可用，你是不是想问：为什么不是100%？因为免费版套餐有次数限制呀，希望不要被恶意刷取吧，好啦该API是公益免费，不收费的哦，欢迎使用呀！后续会跟着RDAP更新的，希望RDAP能够支持更多域名，如果能支持所有域名就最好啦。
-]]></content>
-      <tags>
-        <tag>域名</tag>
-        <tag>日常分享</tag>
-        <tag>RDAP</tag>
-        <tag>whois</tag>
-        <tag>闲聊</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>天下苦官方 Sitemap 插件久矣！一个好用的Hexo Sitemap精细插件</title>
-    <url>/post/hexo-custom-sitemap-plugin/</url>
-    <content><![CDATA[天下苦官方地图插件(Sitemap)久矣！为什么这么说呢？官方插件主打“收罗万物”、讲究通用，零配置就能用，但代价是把不该收录的页面也塞了进去。听我细细道来。先拿我自己的一个场景说起吧
-我的场景之前我只想着有一个Sitemap文件让爬虫知道我的网站Sitemap就好啦，后面登录搜索引擎的管理后台时发现收到了几个警告，警告内容为：“在网站上的爬取能力有限”我就在想了我的博客文章就十几篇，为什么抓取能力有限呢？我就开始排查首先肯定是看看爬虫首选的Sitemap文件，不看不要紧，一看吓一跳呢！十几篇的文章得出一百多条的链接，里面主要是tag，categories什么的，全部收录进去了。我开始尝试通过AI去查询文档，看看有没有办法去禁止收录这些页面，得到了tag: false这个设置项，设置完成后，再看一眼Sitemap文件，文件大小没变内容当然也没变。官方并没有这个变量，看到这一幕就在想有没有其他插件有我想要的功能？查找了一通，都不太满意，主要是自由度不够，我就想自己其实是与大肥鱼一起开发怎么样？会不会好一点？说干就干   
-解决方案经过与大肥鱼协助，耗费了一些时间就做出来了！主要有哪些功能呢？首先肯定是最重要的兼容原先的Sitemap配置并新增tags，categories，这两个为布尔值控制是否收录到Sitemap，这样子就不用出现一堆非文章啦。但是考虑到可能出现想收录其他路径与外部URL到Sitemap中，我便添加了extra_urls字段，支持自定义路径与外部URL哦就像这样子：
-extra_urls:  - /tag  - /404.html
-当然除了添加还有排除，通过exclude字段，示例如下哦：
-exclude:  - /tag  - /404.html
-还有一个功能！Sitemap分片，这个功能是为了避免Sitemap文件太大做的一个功能，通过sitemap_index控制，false关闭true开启，默认是关闭哒。当开启时需要配置一个分片url数量，通过sitemap_index_size字段，接受1–50000输入。
-sitemap:  path: sitemap.xml  sitemap_index: true  sitemap_index_size: 5000
-用完之后sitemap回归到了我的文章数对应的十几条URL数量啦，主打一个自由与精细化!感兴趣的话可以去看看哦，项目地址与中文项目介绍写出来啦，点击就可以去看看啦，截至文章发布时间来说，版本稳定在1.0.6，后续会继续跟进更新哒，以适配更新的hexo版本，欢迎使用然后给我提建议的呀。后面附上示例代码：
-sitemap:  # 总开关，false 则完全不生成 Sitemap  status: true  # Sitemap 输出路径（开启分片后，此文件为索引文件）  path: sitemap.xml  # 是否收录常规页面（首页、关于页等非文章页）  rel: true  # 是否收录标签页 —— 关闭，避免标签页泛滥  tags: false  # 是否收录分类页 —— 关闭，避免分类页稀释权重  categories: false  # 排除规则：排除分页、归档页、404 等低价值页面  # 规则说明：  #   /page      → 排除整个 /page 路径及其下所有内容（如 /page/2/、/page/3/）  #   /archives  → 排除整个归档路径  #   /404.html  → 最后一段带扩展名，仅排除这一个文件  exclude:    - /page    - /archives    - /404.html  # 额外收录：显式添加到 Sitemap 中的路径、文件或站外完整 URL  # 注意：extra_urls 中的条目不受 exclude 规则影响，会强制收录  extra_urls:    - /about/    - /links/    - https://example.com/important-external-page  # 开启 Sitemap 分片，避免单文件过大  sitemap_index: true  # 每个分片文件包含的最大 URL 数，范围 1–50000  # 越界或非数字会输出 WARN 并回退为 5000  sitemap_index_size: 200
-示例生成文件如下：
-sitemap.xml        ← 索引文件，指向下面各分片sitemap-1.xml      ← 第 1–200 条 URLsitemap-2.xml      ← 第 201–400 条 URLsitemap-3.xml      ← ...]]></content>
-      <tags>
-        <tag>Hexo插件</tag>
-        <tag>Sitemap</tag>
-        <tag>Hexo</tag>
-        <tag>站点地图</tag>
-        <tag>SEO</tag>
       </tags>
   </entry>
   <entry>
@@ -3000,6 +2322,684 @@ area 1 + vlink-peer 对方Router ID（在两端ABR上配置）
       </tags>
   </entry>
   <entry>
+    <title>《边界审计：当亲密关系成为侦察现场》</title>
+    <url>/post/0000001/</url>
+    <content><![CDATA[《边界审计：当亲密关系成为侦察现场》一段感情出现问题，有时不是突然的断裂，而是一点一滴的觉察。某个瞬间你开始注意到，那些本应专属的称呼出现在了别处，本该完整的关注被分成了碎片。这不是怀疑的开始，而是认知的清醒——当亲密关系不再安全，有人选择追问，有人选择侦察。
+从模糊地带开始的觉察起初，一切都藏在细节里。他常提到的“朋友”，有着过于频繁的互动频率；他承诺的“保持距离”，在行动上始终模糊不清。最敏锐的觉察往往始于这些微小处，像白纸上的第一道折痕，提醒着事情已经不同。
+感情之外，另一条线索悄然浮现。一笔不算大的借款，承诺的还款时间一再延后。这不是简单的拖延，而是某种模式的体现——当亲密关系中出现无法兑现的语言，它往往不是孤例。于是在某个时刻，一个具体的日期被提议出来，模糊的承诺终于有了清晰的边界。他说：“还完了就互不相欠了。”这话说得随意，却意外地指明了某种可能的方向。
+当观察成为必要的策略发现第三者的存在后，最本能的反应或许是愤怒或对峙。但还有另一种选择：保持接触，冷静观察。这不是妥协，而是一种克制的侦察——通过持续的交流，真相的轮廓逐渐清晰。那些他从未主动透露的信息，在看似平常的对话中一点点浮现。
+这段关系中的三方，都以为自己握着完整的拼图。只有最清醒的那个人知道，每一片碎片的位置和意义。她听着第三者的倾诉，收集着那些被隐藏的时间线，拼凑出完整的故事版本。没有质问，没有戳穿，只是安静地收集着所有需要的信息。
+时机的选择与彻底的切割感情的世界里，时机往往比话语更有力量。她等待，观察着第三者情感投入的曲线，看着那份依赖日渐加深。在最投入的时刻，选择离开——没有争吵，没有解释，只是干脆的告别和彻底的消失。后来的挽回与追问，都留在了被删除的联系方式之外，成为了无回音的独白。
+与此同时，那笔借款也到了该结清的时候。约定的日期到来，转账完成，经济上的联系就此切断。数字的结清往往比情感的结算更加清晰——当最后款项到账，她知道这一部分已经彻底结束。
+完整的告别与重建的边界最后的操作简洁如程序指令：删除所有联系方式，抹去所有可见的连接。这不是冲动的决定，而是所有侦察完成后的必然操作。当感情中的信任已经透支，当关系变成需要不断审计的账目，最彻底的止损就是完整的退出。
+这段经历留下的不是怨恨，而是一套清晰的边界认知。她学会了如何在不安全的关系中保护自己，如何通过观察而非争吵来获取真相，如何在适当的时候做出彻底的切割。更重要的是，她明白了亲密关系中那些不容模糊的底线——当一段关系需要被审计，它本身就已经失去了继续的意义。
+如今回看，那场持续数月的观察与判断，其实是一场安静的自我救赎。她没有在混乱中迷失方向，反而在复杂的情感迷宫中，为自己找到了一条清晰的路。当最后一道边界被确立，失去的是一段不再健康的关系，获得的却是对自己的完全认知与保护能力。
+那些曾经模糊的地带，如今都有了明确的标识。而人生的下一段旅程，将带着这些清晰的边界，走向更明亮的地方——在那里，亲密无需审计，信任不必侦察。
+]]></content>
+      <categories>
+        <category>情感</category>
+        <category>爱情</category>
+      </categories>
+      <tags>
+        <tag>关系边界</tag>
+        <tag>情感止损</tag>
+        <tag>第一人称叙事</tag>
+        <tag>现代关系观察</tag>
+        <tag>情感纪实</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《从悬赏到封禁：一个公益项目的WAF绕过攻击全记录与分析》</title>
+    <url>/post/0000002/</url>
+    <content><![CDATA[一次价值十元人民币的攻击：我的公益网站漏洞悬赏计划实战复盘
+一条绕过WAF的SQL注入探测请求静静躺在Nginx日志里，它背后是一位跃跃欲试的安全测试者，而我正在思考该为这份“努力”支付多少报酬。
+
+
+01 初心与疑虑去年一月，我决定为自己维护的个人公益图片库启动一个漏洞悬赏计划。这不是一时冲动，而是一种纠结后的妥协。
+作为独立开发者，我知道安全的重要性，但专业的安全审计远远超出我的预算。一个念头浮现：何不拿出象征性的几美元，看看能否吸引到志愿者的注意？
+很快我意识到，在安全领域，几美元不仅买不到专业测试，甚至可能传递出“我不重视安全”的错误信号。我将预算提高到了一点，并设计了一套详细的规则。
+我明确了攻击目标仅限公开的API端点，严格禁止对服务器基础设施的测试。更关键的是，我定义了清晰的漏洞标准：需要证明能“使服务不可用超过10分钟”或“成功绕过程序逻辑消耗大量资源”。
+02 技术布局与防线在发布悬赏前，我完成了一个关键的技术布局：将悬赏页面本身部署在Cloudflare Pages上。
+这意味着攻击者阅读规则时，实际上在与一个静态的、无法被攻破的页面互动。而我真实的API后端，则隐藏在安全配置之后。
+这种分离是战略性的。即便页面被频繁访问，我的核心服务也能安然无恙。悬赏页面成了吸引火力的“诱饵”，真正的战场被我预设在后端防线上。
+一周后，我正式发布了这个计划，等待着未知的测试者到来。
+03 第一波信号：2000次“围观”发布后几小时内，监控数据让我吃了一惊——那个静态的悬赏页面已经收到了超过2000次请求。
+这些请求分布在全球各地，User-Agent五花八门，从常见的浏览器到一些我认不出的工具标识。有趣的是，我的后端API日志此时却异常安静。
+我意识到，这大概率是自动化扫描器在“阅读”我的规则。它们在提取关键信息：那个名为 tutu.php 的API端点地址。真正的攻击还在排队中。
+这段时间成了宝贵的战备窗口。我再次检查了WAF规则，确保所有SQL注入、XSS攻击的防护都处于“阻止”模式，并为API端点设置了严格的速率限制。
+04 真正的试探：五条攻击记录几天后，预期的攻击终于出现在Nginx日志中。来自IP 103.xxx.xxx.xxx的测试者开始了系统性的探测。
+第一条记录显示他尝试了SQL注入：id=1&#39; REGEXP &#39;.*&#39;。这是在测试我的数据库是否会对异常输入做出非预期响应。
+紧接着是id=1&#39; IN (&#39;1&#39;)，另一条经典的SQL注入探测语句。
+然后他转向命令注入尝试：id=|id，看是否能通过管道符执行系统命令。
+第四条记录更有意思：path=/.env。他在寻找可能泄露敏感信息的配置文件。
+最后，他展示了一点技巧：id=1&#39;/**/REGEXP/**/&#39;.*&#39;，用注释符试图绕过简单的关键字过滤。
+所有这些请求都收到了相同的响应：302重定向，5字节的响应体。我的应用层防御生效了，将它们全部导向了无害的路径。
+05 对抗升级与封锁这位测试者显然没有放弃。不久后，他的行为触发了Cloudflare WAF的更高级别防御。
+我收到了系统生成的拦截通知，显示同一个IP因“提交SQL命令或畸形数据”被阻止访问。页面上显示着那段熟悉的封锁信息：“Sorry, you have been blocked…”
+此刻，我面临一个决策点。根据我设定的严格标准，他的所有尝试均未造成实际影响——没有服务中断、没有资源耗尽、没有数据泄露。
+然而，他的确遵循了我的规则：只针对公开API，没有攻击基础设施，且进行了真实的技术尝试。更重要的是，他的测试验证了我的防御体系是有效的。
+06 十元人民币的博弈经过权衡，我决定采取一个折中方案：发放10元人民币的“参与奖”。
+这笔钱背后的逻辑是多层次的。首先，它承认了测试者的努力，尽管这努力没有达到奖励标准。
+其次，它是一个明确的信号：我看到了你的行为，我欣赏按规则行事的测试者，但这样的测试水平还不够。
+第三，也是最重要的，这是一种安全博弈。无偿的测试可能让测试者感到“徒劳无功”，进而可能转向恶意攻击。小额报酬则维持了关系的平衡，减少了这种风险。
+与发放奖励同步，我在Cloudflare控制台拉黑了他所使用的VPN服务的整个ASN。这个决定同样基于清晰的逻辑：他的测试已被定性为低价值的自动化扫描，继续接收这类流量只会浪费我的日志存储和监控资源。
+07 技术复盘与防御验证回顾整个事件，从技术角度我得到了几个关键验证：
+我的 “静态页面+受保护后端”架构被证明是有效的。2000次前端页面请求没有对后端造成任何压力。
+WAF规则工作正常。所有攻击特征明显的请求都被准确识别和拦截。
+应用层的默认安全设置（返回302重定向）起到了最后防线的作用。即使请求绕过WAF，也未能造成实际损害。
+日志监控体系让我能够实时观察到攻击的发生和模式。没有这种可见性，我根本无法做出基于证据的决策。
+08 对独立开发者的启示这次经历让我对个人项目的安全建设有了更深刻的认识。
+明确的规则比高额奖金更重要。我花在完善漏洞定义和禁止条款上的时间，最终帮助我清晰地判断了测试结果。
+分层防御是必须的。没有单一的技术能解决所有问题，但WAF、应用层防护和监控的组合可以应对大多数情况。
+透明化处理安全事件可以建立信任。我决定公开这次事件的经过，既是为了记录，也是为了向未来的测试者展示：我是一个严肃、专业且公平的项目维护者。
+最后，我意识到安全是一个持续的过程，而非一次性的测试。这次悬赏计划只是一个开始，它让我了解了外部视角如何看待我的系统，也让我对真实的网络威胁有了直观感受。
+那十元人民币的参与奖尚未被领取，它静静地躺在我的账户里。但我觉得这笔钱花得值——它买来的不仅是几次测试，更是一堂关于网络安全的实战课，以及对一个独立开发者如何平衡开放与安全的深刻思考。
+]]></content>
+      <tags>
+        <tag>网络安全</tag>
+        <tag>漏洞悬赏</tag>
+        <tag>安全实战</tag>
+        <tag>安全复盘</tag>
+        <tag>Cloudflare</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《跨境网购小技巧：用PayPal绑定国内卡，锁定银行汇率》</title>
+    <url>/post/0000003/</url>
+    <content><![CDATA[我的 PayPal 使用手记：绑着工行卡，用着工行汇率，逛遍境网站前两天，我在一个国外网站上买了点东西。付款时，像往常一样，顺手点了那个熟悉的 PayPal 按钮。几秒钟后，手机“叮”一声，收据邮件就到了。看着截图里那笔 $2.00 USD 的交易，我突然觉得，是时候为这个跟了我这么多年的“支付搭档”写点什么了。
+对我来说，PayPal 不是什么遥不可及的东西，它就是一个帮我省事的 “中转站”。我把它和我用了很久的 工商银行信用卡 绑在一起。每次在那些语言半懂不懂、设计奇特的境外网站逛游时，只要看到结账处有它的 logo，我心里就稳了——我知道，又不用去翻那张实体卡了。
+“具体省了什么事？”
+首先，不用重复填表。我不需要在那里一栏一栏地填我的拼音地址、工行信用卡那长长的卡号、有效期和安全码。那些数字组合，在陌生的网站上填写总觉得有点心虚。用 PayPal，就是登录、确认、付款，完事。
+这里有个对我很重要的细节：在付款确认的最后一步，PayPal 会问我 “您希望使用何种货币完成付款？”。我永远选择 “使用工商银行的汇率完成兑换，并支付人民币”。这样一来，PayPal 只负责把交易指令和安全验证传过去，而真正的货币转换，是交给我的工行，以它们的实时汇率来结算的。最后我收到工行的账单，直接就是人民币金额，清清楚楚。
+像有一次我付了 ¥640 JPY，还有一次是 $4.88 USD，过程都一样流畅。我不用自己算汇率，安心让工行处理，账单出来一目了然。
+更重要的是，它让我觉得安全，恰恰是因为隔离了我的国内银行卡。我的工行卡信息不需要直接暴露给任何一个遥远的、不知名的商家，只在 PayPal 这里保管。这就像有个可靠的“中间人”，我用它和卖家打交道，而我的主力储蓄卡和更重要的账户完全不用参与。邮件的收据里总附着一句话：“这笔交易有问题吗？” 下面写着有 180 天 可以去解决争议。这话看着就让人安心，虽然我从来没用到过，但知道万一有问题，我不用直接去和海外商家扯皮，有个渠道能介入
+它也会很贴心地提前告诉我状态。比如有次授权了一笔 $1.00 USD 的预付款，邮件里就明确说“会显示为待处理”，让我知道工行卡里的钱还没正式划走，只是先占个额度。这种透明，我很喜欢。
+所以，我的个人心得很简单：这本质上就是一套 “中国银行卡 + 国际支付接口” 的组合拳。PayPal 充当了安全便捷的前端接口，而关键的金融后端（资金扣款和汇率转换）仍然是我信赖的工商银行在负责。如果你也喜欢时不时去国外的网站淘点特别的东西，这套组合真的能平滑地拆掉“跨境支付”这堵墙。它让我觉得，世界另一头的商品或服务，离我也就只是一个登录密码的距离——背后用的，还是我自己的那张旧卡，和我熟悉的银行汇率。
+它不是什么万能钥匙，但绝对是让一个普通中国用户，能更轻松、更安心、也更“精明”地探索境外网络消费的一个实用工具箱。
+]]></content>
+      <categories>
+        <category>paypal</category>
+        <category>跨境购物</category>
+      </categories>
+      <tags>
+        <tag>paypal</tag>
+        <tag>银行</tag>
+        <tag>跨境支付</tag>
+        <tag>支付安全</tag>
+        <tag>个人经验</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>《帷幕何时落下》《人生感慨》</title>
+    <url>/post/0000004/</url>
+    <content><![CDATA[帷幕何时落下最近总在想，人生这场戏的终场，会以怎样的方式谢幕？
+这念头的袭来，常常毫无预兆。可能是在某个冗长会议走神的瞬间，窗外阳光正好移过一片云；也可能是深夜关掉最后一盏灯，黑暗瞬间吞没房间的时刻。那句“是今天吗？明天吗？还是现在呢？”的追问，像背景音般在意识深处低回。
+舞台上的我们，总在不自觉地调整姿态，以适应台下那些流动的目光。赞许让人挺直腰背，嘲讽让人蜷缩防备。我们学会了精湛的表演，把最华美的桥段留给最多的观众，却很少问自己：如果观众席空无一人，这场戏，我还愿意这样演吗？
+最吊诡的真相在于，这出戏最忠实的观众，其实是我们自己。那些对嘲笑的恐惧、对赞赏的渴望，最终都内化成了自我审视的目光。我们既是演员，又是自己最严苛的评论家。
+而关于落幕——我想，或许重要的不是它何时发生，而是意识到它可能在任何时刻发生后，我们选择如何度过“现在”。是继续为变幻不定的观众调整台词，还是深吸一口气，说出那句搁置已久、真正属于自己的独白？
+帷幕终将落下，这是唯一的确切。而在它落下之前，聚光灯下这段或长或短的时间，终究是我们自己说了算的。当你看清了观众席的虚妄与无常，或许才能真正开始，为自己而演。
+]]></content>
+      <tags>
+        <tag>生命思考</tag>
+        <tag>终场未知</tag>
+        <tag>散文随笔</tag>
+        <tag>人生感悟</tag>
+        <tag>帷幕落下</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Ubuntu上传文件夹到FTP服务器指南</title>
+    <url>/post/0000005/</url>
+    <content><![CDATA[
+本文介绍使用lftp工具在Ubuntu系统中高效上传文件夹到FTP服务器的方法，通过mirror命令实现智能增量同步，适合日志备份、网站部署等场景。
+
+🛠️ 准备工作1. 安装lftp工具sudo apt update &amp;&amp; sudo apt install lftp -y
+2. 确认本地文件夹路径ls -ld &#x2F;path&#x2F;to&#x2F;your&#x2F;local_folder  # 替换为你的实际路径
+
+📤 核心上传命令lftp -u USERNAME,PASSWORD ftp://SERVER_IP -e “mirror -R –verbose –parallel&#x3D;3 LOCAL_PATH REMOTE_PATH ; quit”
+参数详解：
+
+
+参数
+说明
+
+
+
+-R
+反向镜像（上传模式）
+
+
+--verbose
+显示详细传输日志
+
+
+--parallel=3
+启用3线程并行传输
+
+
+LOCAL_PATH
+本地文件夹绝对路径
+
+
+REMOTE_PATH
+服务器目标路径（/表示根目录）
+
+
+
+🧪 实用示例案例：上传Nginx日志到FTP服务器lftp -u ftpuser,StrongPassword123 ftp://192.168.0.210 -e “mirror -R &#x2F;var&#x2F;log&#x2F;nginx&#x2F; &#x2F;backups&#x2F;nginx_logs&#x2F; ; quit”
+效果说明：
+将本地 /var/log/nginx/ 所有内容
+递归上传至服务器 /backups/nginx_logs/ 目录
+自动跳过已存在且未修改的文件
+
+
+⚠️ 注意事项
+路径规范
+
+本地路径使用绝对路径（以/开头）
+服务器路径开头需有/（根目录需写为/）
+
+
+连接问题排查
+测试FTP连接lftp -u user,pass ftp://server.ip
+
+ls &#x2F;quit
+
+
+高级选项
+–delete       # 同步删除服务器多余文件–only-newer   # 仅传输更新文件-x “*.tmp”     # 排除特定文件类型
+
+
+
+
+
+通过lftp mirror命令，您已掌握高效可靠的文件夹上传方案。当处理TB级数据时，建议添加--parallel=10参数加速传输，更多技巧请使用man lftp查看手册。
+
+主要优化点：
+视觉增强
+
+添加emoji图标和封面图占位符
+使用表格展示参数说明
+增加代码块语法高亮
+添加标签和分类系统
+
+
+内容增强
+
+添加连接测试方法
+包含错误处理建议
+提供SSH密钥认证方案
+添加定时任务配置指南
+包含文件排除等高级参数
+
+
+安全性改进
+
+示例中使用密码占位符（避免真实密码暴露）
+推荐使用环境变量传递凭证
+增加SFTP加密传输方案
+
+
+实用功能
+
+增量同步说明
+并行传输配置
+自动日期目录生成
+日志详细模式开启
+
+
+
+]]></content>
+      <categories>
+        <category>服务器运维</category>
+        <category>Ubuntu</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Ubuntu教程</tag>
+        <tag>FTP传输</tag>
+        <tag>服务器管理</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>碧蓝航线设置自定义教程</title>
+    <url>/post/0000007/</url>
+    <content><![CDATA[碧蓝航线本地化文件修改教程本文介绍两种修改《碧蓝航线》游戏本地化文件的方法，通过将文件中的 false 改为 true 以启用特定功能。请确保在操作前备份重要数据，并谨慎操作，以免影响游戏正常运行。
+
+方法一：使用 Shizuku 和 MT 管理器（推荐）这种方法利用 Shizuku 授权 MT 管理器访问系统文件，适合有一定动手能力的用户。
+📦 准备工作
+下载应用：
+
+Shizuku：从官方渠道下载（如 GitHub 或应用商店）
+MT 管理器：从应用商店或官网下载
+
+
+开启开发者选项（如果未开启）：
+
+打开手机设置，进入”关于手机”
+连续点击”版本号”多次，直到提示”开发者选项已开启”
+
+
+
+📝 操作步骤
+启用 ADB 调试：
+
+返回设置，进入”开发者选项”
+找到”USB 调试”或”ADB 调试”，打开开关
+
+
+启动 Shizuku 并连接 ADB：
+
+打开 Shizuku 应用，选择”通过 ADB 连接”
+在开发者选项中查看”无线调试”或”网络 ADB”地址，例如 192.168.1.13:5555
+在 Shizuku 中输入该地址，点击连接
+手机会弹出授权提示，选择”始终允许”
+
+
+授权 MT 管理器：
+
+在 Shizuku 中进入”应用授权”列表
+找到 MT 管理器，打开其授权开关
+
+
+修改游戏文件：
+
+打开 MT 管理器，导航至以下路径：/android/data/com.bilibili.azurlane/files/
+找到以 localization 开头的文件（如 localization.txt）
+长按文件，选择”文本编辑”打开
+将文件中的 false 修改为 true
+保存并退出
+
+
+
+
+方法二：使用 MT 管理器和手机自带文件管理器这种方法通过复制文件到可访问目录进行修改，无需 Shizuku，但步骤稍多。
+📦 准备工作
+下载并安装 MT 管理器
+
+📝 操作步骤
+复制游戏文件到下载目录：
+
+打开手机自带文件管理器，进入以下路径：/android/data/com.bilibili.azurlane/files/
+找到以 localization 开头的文件，长按复制
+粘贴到手机下载目录（通常为 /storage/emulated/0/Download/）
+
+
+使用 MT 管理器修改文件：
+
+打开 MT 管理器，在侧边栏进入下载目录
+找到刚复制的 localization 文件
+用文本编辑器打开，将 false 改为 true
+保存修改
+
+
+覆盖原文件：
+
+返回手机自带文件管理器
+将修改后的文件从下载目录复制回原路径：/android/data/com.bilibili.azurlane/files/
+系统提示覆盖时，确认”覆盖”即可
+
+
+
+
+⚠️ 注意事项与常见问题🔒 安全性提醒
+备份原文件：修改前建议备份原文件，以防操作失误
+游戏状态：操作时请确保游戏已关闭，避免文件占用导致失败
+风险提示：修改游戏文件可能违反游戏条款，请仅用于个人学习
+
+🔧 常见问题解决
+权限问题：
+
+方法一中若 Shizuku 连接失败，请检查：
+ADB 调试是否开启
+手机与电脑是否在同一网络（如使用无线 ADB）
+
+
+
+
+文件找不到：
+
+确保游戏已安装且路径正确
+部分手机可能需要授权访问 Android&#x2F;data 文件夹
+
+
+修改无效：
+
+确保修改后保存并覆盖成功
+重启游戏查看效果
+
+
+
+
+📌 总结
+
+
+方法
+优点
+缺点
+适合人群
+
+
+
+方法一
+直接修改，步骤简单
+需要配置 Shizuku
+熟悉 ADB 调试的用户
+
+
+方法二
+无需额外工具
+步骤较多，需要复制文件
+普通用户
+
+
+建议：如果熟悉开发者选项操作，推荐使用方法一；如果不想配置额外工具，可以使用方法二。
+
+
+免责声明：本教程仅供技术交流学习使用，修改游戏文件可能存在风险，请遵守游戏用户协议。因使用本教程造成的任何问题，作者不承担相关责任。
+
+如有疑问或遇到问题，欢迎在评论区留言讨论。
+]]></content>
+      <categories>
+        <category>游戏教程</category>
+      </categories>
+      <tags>
+        <tag>碧蓝航线</tag>
+        <tag>游戏设置</tag>
+        <tag>安卓教程</tag>
+        <tag>Shizuku</tag>
+        <tag>ADB调试</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>vs2022报错rc1015解决方案</title>
+    <url>/post/0000006/</url>
+    <content><![CDATA[解决 Visual Studio 2022 报错 RC1015 的指南🛠️ Visual Studio 2022 报错 RC1015 解决方案当在 Visual Studio 2022 中选择”添加资源”时出现 RC1015 错误（无法打开包含文件 winres.h），请按顺序尝试以下方法：
+
+✅ 解决方案步骤1. 检查 Windows SDK 版本
+确认已安装与项目兼容的 Windows SDK
+通过 Visual Studio Installer → 修改 → 单个组件
+检查并安装正确的 SDK 版本（如 10.0.19041+）
+
+2. 更新开发工具集
+安装最新的 MFC 组件
+更新 MSVC 工具集（最新版本）
+在 VS Installer 的”工作负载”中勾选：
+使用 C++ 的桌面开发
+确保包含 MFC 和 ATL 支持
+
+
+
+3. 添加系统环境变量
+打开系统属性 → 高级 → 环境变量
+
+在 系统变量 中添加以下路径（根据实际安装位置调整版本号）：
+INCLUDE &#x3D; C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\umINCLUDE &#x3D; C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared或path-&gt;新建-&gt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\sharedpath-&gt;新建-&gt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um
+
+重启系统使变量生效
+
+
+4. 配置项目包含目录
+在解决方案资源管理器 → 右键项目 → 属性
+
+导航路径：配置属性 → VC++ 目录 → 包含目录
+
+添加 SDK 路径（示例）：
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\umC:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared
+
+点击 应用 → 确定 保存配置
+
+
+
+⚠️ 注意事项
+路径版本号需与实际安装的 SDK 版本一致
+
+64位系统建议同时检查以下路径：
+C:\Program Files\Windows Kits\10\Include...
+
+操作完成后 重新生成解决方案 (Ctrl+Shift+B)
+
+
+
+💡 提示：通过 开始菜单 → Windows SDK 文件夹中的 Windows SDK 命令行工具 可快速验证 SDK 安装状态。
+
+
+
+
+Chatbox AI
+
+]]></content>
+      <categories>
+        <category>windows</category>
+        <category>系统报错</category>
+      </categories>
+      <tags>
+        <tag>开发环境搭建</tag>
+        <tag>-vs2022</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>思域汽车漏电修车记录</title>
+    <url>/post/0000008/</url>
+    <content><![CDATA[记录一辆2021年9代思域29号保险后端线路漏电故障，故障如下：
+关闭所有车门并上锁情况下，车辆静放两三天后出现电瓶电压降至12v以下，初步以为是电瓶损坏，更换电瓶后故障依旧，开始排查整车其他线路，遂发现为29号保险丝拔出后故障消失，按照原车维修手册查明后端线路，发现是汽车导航出现漏电情况，经过简单维修，故障消失，维修总过程（包括静置时间）耗时4天，维修结束！
+本次记录到此结束，记录员：挽着红月缓缓走
+]]></content>
+      <categories>
+        <category>维修记录</category>
+      </categories>
+      <tags>
+        <tag>维修</tag>
+        <tag>思域</tag>
+        <tag>汽修</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>小米新机体验</title>
+    <url>/post/0000009/</url>
+    <content><![CDATA[小手一点,小米到手(≧∀≦)ゞ你好呀，欢迎点击本文章本篇文章是为了记录我在TB网购小米手机的经过而诞生的哦
+在我看着手上的手机日渐卡顿，萌生了换手机的想法，于是便向AI提问“我想用xxx预算购买一台小米手机，你有什么推荐嘛”，当我问完时，AI给出的回复像潮水一样向我涌来我在这众多的答案中，找到了一款极具性价比的手机，它就是Redmi Troub4!你敢想象嘛，16+512的配置才1611￥!有图有真相
+]]></content>
+      <categories>
+        <category>生活记录</category>
+      </categories>
+      <tags>
+        <tag>手机</tag>
+        <tag>网购</tag>
+        <tag>生活记录</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>一场事先宣告的退场：当爱已成侦察</title>
+    <url>/post/0000010/</url>
+    <content><![CDATA[在这段关系中，一切始于屏幕两端温暖的连接。主角与伴侣因缘际会在网络相识，最初的时光里，文字承载着彼此的关心与喜悦，构筑起一座看似坚固的情感城池。然而，任何稳固的关系都始于细小的裂隙——主角逐渐察觉到，那些伴侣屏幕亮起时下意识的躲避、对话中偶然提及却无法深究的名字、以及某些超越寻常友情的亲昵称谓，都像无声的潮水，悄然侵蚀着信任的岸基。
+察觉到异样的主角，曾选择以信任为基石进行沟通。伴侣将一切解释为“普通网友”的交往，并许下了保持距离的承诺。双方甚至以一场充满仪式感的“拉勾”，试图将这份承诺锚定。可惜，语言的重量有时轻如鸿毛。不久后，主角便再次撞见伴侣与另一位被称为“第三者”的网友，使用着寓意深长的情侣头像，日常的分享与问候密集得如同树藤交织。
+面对质问，伴侣的回应充满了艰难的撕扯，他诉说着“你们都对我很重要”的迷茫，仿佛站在一座独木桥中央，两端都是他害怕失去的风景。在主角坚定而不容回避的目光下，伴侣最终不情愿地向第三者发送了划清界限的信息，并更换了头像。风波似乎暂歇，主角尝试与伴侣深入探讨“朋友”与“恋人”之间那条应有的边界，试图修复规则的框架。然而，伴侣的回应总像蒙着一层雾，含糊其辞，试图将深刻的问题消解于无形。
+真正的转折，发生在主角决定直面迷雾核心的时刻。他没有选择在情绪的泥潭中挣扎，而是进行了一场冷静的“侦察”。在一个平静的夜晚，主角以一种近乎透明的理性，直接联系上了那位第三者。屏幕两端，展开的不是狗血的争执，而是一场逻辑清晰、步步为营的对话。主角像一位沉稳的审问者，又像一位收集证据的侦探，通过几个关键问题，便让完整的真相水落石出：伴侣与第三者之间，早已是明确的恋人关系，且第三者从头到尾都知晓主角的存在。在这场对话中，主角展现出一种冰冷的精准，这种绝对的冷静，本身就成为对谎言最彻底的审判。
+随之而来的最终谈话，充满了尘埃落定前的寂静。伴侣终于承认了自己周旋于两人之间的行为，痛苦地坦白自己深陷于两难的选择，无法割舍任何一方，因而被巨大的迷茫与自我否定吞噬。他的世界像一间堆满了杂物的房间，找不到出路。
+听完所有交织着痛苦与辩解的话语后，主角像一位看完所有证据的法官，给出了最终的判决。他的声音平静而清晰：“我们结束恋人的关系吧。”这句话没有愤怒，没有指责，却像一块巨石落入终于沉寂的深潭，宣告了所有波澜的终结。他提出了一个新的方案：退回到朋友的位置。
+伴侣在长久的沉默后，接受了这个结局。他或许终于明白，有些桥，无法同时通往两个方向。
+故事就这样走到了尾声。主角主动终结了一场早已偏离航线的旅程，并以一种不可思议的冷静与魄力，重新绘制了彼此的地图。他们从亲密纠缠的恋人，退回到了两个可以平静交谈的坐标。那些热烈的情感、甜蜜的誓言与心碎的欺骗，都悄然褪色，封存为一段过往的叙事。
+这不仅仅是一个关于背叛与离开的故事。它更是一个关于个人主权的宣言：即使在最情感化的领域，理性与尊严依然可以成为最高的准则。主角用他的行动证明，真正的强大，有时并非在于执意拥有，而在于有勇气清醒地判断，并有能力果断地重建秩序。当爱情的剧本写满谎言，最好的回应，或许就是为自己撰写一个干净利落的新结局。
+]]></content>
+      <categories>
+        <category>情感</category>
+        <category>爱情</category>
+      </categories>
+      <tags>
+        <tag>情感</tag>
+        <tag>情感背叛</tag>
+        <tag>边界感</tag>
+        <tag>关系中的谎言</tag>
+        <tag>第三者</tag>
+        <tag>第一人称叙述[](https://)</tag>
+        <tag>关系启示录</tag>
+        <tag>情感主权</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>车机的“幽灵电流”：一场间歇性漏电的深度调查 思域汽车漏电</title>
+    <url>/post/0000011/</url>
+    <content><![CDATA[本车车机的“幽灵电流”：一场间歇性漏电的深度调查序幕：重现的“幽灵”我的思域再次陷入了尴尬的境地——电瓶在毫无征兆的情况下彻底耗尽。之所以说“再次”，是因为同样的症状在数月前已经上演过一次。那一次，在束手无策之际，我尝试了最原始的方法：拔插了一次车机的主电源插头。随后，故障竟神奇地“消失”了，车辆恢复正常，我便将其归为一次难以解释的偶发事件，没有深究。
+然而，当“幽灵”在同一个地方第二次现身时，我明白，偶然的背后必然存在着必然。这次，我决定不再与它妥协，必须揭开这个本车系统为何会周期性“吸血”的真相。
+第一章：锁定嫌疑范围车辆无法启动，首要任务是测量蓄电池的静态放电电流。当万用表串联进电路时，一个清晰的信号出现了：锁车休眠后，整车的待机电流远超正常范围（通常应小于50mA）。初步的排查方法朴素但有效：逐一拔除保险丝。当拔掉涉及信息娱乐系统的保险丝时，万用表上异常的数字瞬间归复平静。
+证据确凿，问题就出在车机系统及相关电路上。一个重要的前提是：这套出现故障的车机，是车辆本车配置，并非后期加装。 这排除了安装不当等常见诱因，将问题的根源指向了设备本身、线束或原车电路的集成逻辑。
+第二章：迷雾中的电压异常为了深入问题，我拆下了车机，直面其后部复杂的本车线束。我的第一个目标是找到受点火钥匙控制的ACC电源线，理论上它应在钥匙关闭时电压为零。
+测量结果却带来了第一个谜团。在主要的电源插头（我们称为一号插头）上，我发现有一条线，在整车休眠后依然稳定地带有8.2V至8.6V的电压，而在启动瞬间，这个电压会跃升至9V以上。它既不是12V的常火，也不是0V的ACC或地线，这个“中间值”显得格格不入。
+随后，我在另一个较小的插头（二号插头）上找到了符合ACC特征（关钥0V，开钥12V）的线路。但同时，一个更令人费解的现象出现了：在二号插头上，存在另一条线，无论钥匙处于何种状态，其电压都恒定在11.5V至12V之间，与蓄电池电压几乎完全同步。
+一条是身份不明的“8V幽灵线”，一条是永不休息的“12V常备线”。它们的存在，开始让我怀疑本车车机的供电与唤醒逻辑是否与我认知中的简单模式不同。
+第三章：动态的破坏力理论上的异常，需要用动态数据来验证其危害。我将万用表调至电流档，直接串联在蓄电池回路中，观察车辆完全休眠后的真实电流。
+景象令人吃惊。所谓的“漏电”并非一个稳定的微小数值，而是一个在1.74安培到2.16安培之间剧烈跳动、极不稳定的脉冲式电流。这意味着，在车辆静默的夜晚，有一个模块正在间歇性地全力工作，其功耗相当于点亮一组长功率的灯泡。这完全解释了蓄电池何以在短时间内被“抽干”。
+更重要的是，这个“跳动”的特性，为第一次故障的“拔插恢复”现象提供了完美的注脚。剧烈的电流波动，极有可能源于某个高电阻的、不稳定的连接点（例如氧化或虚接的插针）。 当我第一次无意中拔插车机插头时，物理动作很可能暂时清除了这个接触点的氧化膜，恢复了良好的导通性，使得异常电流通路暂时断开，故障因此表现为“消失”。然而，只要根本问题还在，随着时间的推移和新的氧化，高电阻点会再次形成，幽灵便如约归来。
+第四章：决定性证据与真相拼图最关键的突破，来自于对那根“12V常备线”的终极追问。如果它只是一个普通的信号线，为何电压与主电源如此紧密？我用万用表的电阻档，测量了这条线与已知的蓄电池常火线之间的阻值。
+结果一锤定音：电阻显示为0.01欧姆，这意味着二者在电气上直接短路，近乎是同一根导线。
+所有的线索在此刻串联成清晰的故障链条：
+
+硬件层的故障基底：由于本车线束的潜在缺陷、长期振动导致的磨损或元器件失效，车机的唤醒控制线与车辆的常火电源线发生了短路。这条线从设计上的“信号线”，变成了事实上的“第二根常火线”。
+系统层的逻辑混乱：本车车机内部的控制逻辑，依赖于唤醒线的信号状态来判断是否进入深度休眠。当这条线被意外地永久置为高电压（12V）后，车机的休眠逻辑可能被扰乱或旁路。其内部的某个或某些模块（如主处理器、音频功放或网络模块）在ACC断电后，误以为自己仍被要求保持待命或低功耗运行状态，从而持续从这条短路的路径上汲取工作电流。
+物理层的症状放大：短路点本身或沿途的插接件存在接触不良。当故障模块试图通过这个不良连接点抽取电流时，便产生了剧烈波动的接触电阻，直观表现为 1.7A至2.2A之间的跳动电流。这个接触点，也正是“拔插操作”能产生暂时疗效的病灶所在。
+综合表现——间歇性瘫痪：这是一个由“永久性短路”与“间歇性接触不良”耦合作用产生的复杂故障。它表现出迷惑性的间歇特征：接触极差时，电流通路中断，故障不明显；接触恢复时，大电流漏电发生；外力拔插暂时改善接触，故障似乎“痊愈”。但核心的短路问题始终存在，伺机而动。
+
+终章：启示录这次对本车车机“幽灵电流”的追踪，远不止于解决一次车辆故障。它更像一次对现代汽车复杂电气系统的病理学解剖，揭示了几个深刻的事实：
+
+集成度的双刃剑：高度集成的系统，在提供便利的同时，也意味着故障可能源于更深层、更隐蔽的软硬件交互逻辑，排查需要系统性的思维。
+“间歇性”是表象，而非本质：最令人头疼的偶发故障，背后往往是“恒定故障源”与“可变条件”的共同作用。锁定那个“恒定源”（本例中的短路），是破局的关键。
+数据胜过直觉：面对电气故障，万用表提供的电压、电流、电阻数据，是比任何经验猜想都更可靠的向导。从静态的电压异常，到动态的电流跳动，再到决定性的电阻测量，每一步推论都建立在坚实的测量数据之上。
+
+这场与“幽灵”的较量，最终结束于对故障机理的完全洞察。问题的根源，并非简单的元器件损坏，而是本车系统中一个意料之外的层级化故障：物理层的线束短路，触发了系统层的电源逻辑错乱，最终通过一个不稳定的连接点，暴露为足以击垮蓄电池的剧烈动态漏电。
+]]></content>
+      <tags>
+        <tag>汽车电子</tag>
+        <tag>故障诊断</tag>
+        <tag>间歇性故障</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026年度总结｜生活还得继续 -挽着红月缓缓走</title>
+    <url>/post/2026-year-end-review/</url>
+    <content><![CDATA[不知不觉2026年已经到了尾声，是时候进行一次年度总结了。今年我的生活多多少少有了一些改变，从2025懵懵懂懂的少年变成了成熟一点的大人，懂得了不必去与别人争吵一个所谓的胜利。同时也祝贺本域名成为了一个两岁的小朋友！祝贺她！happy！   
+本博客为什么没有2025年总结呢？那是因为博客从2025年的7月才发布第一篇所谓的文章，到了25年年底才发布2篇文章，嘿嘿，整整两篇欸！所以总结的话也好像没什么内容值得总结啦，好啦好啦2025我们就略过啦，回到2026的年度总结。在2026的刚开年我发布了第一篇情感文章感兴趣可以去看看哦,文章标题《一场事先宣告的退场：当爱已成侦察》文章链接：https://rinai.top/post/0000010/，当然文章主角各有评判，留给大家想象啦。文章真是一个跌宕起伏的故事呢，这里我就不过多展开啦。
+过了差不多一个月，生活迎来了一次变动，我开始了汽车维修，好像当初修的车是思域，故障是无故漏电，后面经过我的一番排查也是解决啦，文章链接：https://rinai.top/post/0000008/。后面接着分享了一些生活琐事，直到后面我遇到了一个绝区零妄想天使同好组织《妄想天使后援会》,开启了一段同好之间的美好时光，为妄想天使三小只进行线下大屏进行应援活动，我呢就负责制作指引他们去打卡的线上地图，方便梦想家们进行线下打卡。 
+我负责将打卡点位进行编码与地图框架进行配合，也是安安稳稳的度过了一段美好时光呢。感兴趣可以去看看哦https://aodfans.com/map,妄想天使2026的生贺都已经完成了哦。地图数据都是生贺当天的，活动已经结束啦，注意不要跑空哦。  
+好啦好啦，不知不觉就讲了这么多了，又过了一段时间，生活发生了一点点小小的变化，工作也是消失了但是这也是一个新的起点，这也引出了我的另一篇文章《在无业状态申请中行社保卡》,那是我失业后不就去申请的社保卡过程，也不是一帆风顺吧….     
+由于在找工作与兼顾学习，我的更新频率也不是很高吧，基本是月更这样子，在2026年总计发布33篇文章，祝愿我们能够在今年剩下的时间与新的一年的生活变得更加幸福、更加一帆风顺，不再有这么多挫折，在这里提前祝福，新年快乐！
+]]></content>
+      <tags>
+        <tag>年度总结</tag>
+        <tag>年度回顾</tag>
+        <tag>2026</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>域名解析异常：DNSSEC 起了什么作用？</title>
+    <url>/post/DNSSEC/</url>
+    <content><![CDATA[前言事情是这样的：
+这得从我购买一个域名说起。我先去域名注册商挑选一个喜欢的域名，左挑右挑，发现不是已经被购买，就是高级域名（也就是高价值域名，通常都比较贵）。挑选并购买完成后，我第一时间将 NS 修改为我在 Cloudflare 分配到的 NS 地址。在 Cloudflare 等了一会儿，终于显示已完成。随后，我按照《HEXO 博客搭建指南》的教程将博客托管到 GitHub Pages，并在 Cloudflare 的 DNS 设置中，将我的子域名通过 CNAME 指向 GitHub Pages 地址。
+错误排查一切都结束了吗？当然不是，如果这么顺利，也就不会有这篇文章了，哈哈。
+等了几分钟后，我就访问了一下域名，结果提示的是 DNS_PROBE_FINISHED_NXDOMAIN。这个错误码的含义是：浏览器完成了 DNS 查询，但 DNS 服务器明确返回“该域名不存在”。一般来说，造成这种情况的原因有很多，例如：网址拼写错误（当然我不会犯这种错误）、域名未注册、已过期或被暂停、DNS 记录未配置或配置错误、DNS 缓存或传播问题、本地 DNS &#x2F;网络配置问题，以及 DNSSEC 配置问题等。
+刚开始我还以为是 CNAME 配置的问题，检查了一下，发现并没有错误；随后我又检查了 Pages 的配置，也没有发现问题。此时我忽然想到，难道是 DNS 传播问题吗？于是我去在线工具查看传播状态，一看全部都是 ❌，我瞬间意识到问题大概出在 DNS 层面。即使我之后更换了 DNS 地址，情况依然没有改善。
+解决方案我想到了 DNSSEC。这个技术的核心目标，是确保 DNS 响应的真实性和完整性，防止 DNS 欺骗和篡改。它通过数字签名，把域名解析链路上的数据校验串联起来，让解析结果更可信。虽然它并不是直接“解决所有 DNS 异常”的万能钥匙，但在排查这类问题时，它的确能帮助我们确认是否存在 DNS 数据完整性或校验状态异常。
+本次的关键点在于：我先确认了域名解析状态，再检查了 DNS 传播结果，最后意识到 DNSSEC 相关配置也需要同步到注册商。于是，我把 Cloudflare 的 DNSSEC 相关设置手动同步到了域名注册商，成功开启了这个功能。随后我再次测试传播，解析状态逐渐恢复正常，最终全部都解析完成了。再用浏览器访问时，页面已经完美显示为我想要的效果。
+如果各位想了解如何优化网站访问速度，可以看看我的另一篇文章《Hexo 博客搭建指南》。如果你也想了解 DNSSEC 该怎么配置，欢迎在评论区留言，或者直接发到我的邮箱。收到催更后，我会第一时间更新哦！
+]]></content>
+      <tags>
+        <tag>DNSSEC</tag>
+        <tag>DNS</tag>
+        <tag>域名</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>光猫桥接后租期一过就断网：ITMS 未注册背后的真相</title>
+    <url>/post/ITMS/</url>
+    <content><![CDATA[事情起因事情起因是这样的，在凌晨三点多，睡醒了下意识看了眼手机，在wifi图标上有一个显眼的感叹号，点开微信一看，提示说当前网络无法上网请检查连接
+看到这么多证据都指向网络问题，我看了眼路由器的指示灯，发现是黄色故障灯，心里一紧，打开路由器后台看到代表网络的地球图标那条线上有一个红色叉叉,然后看了眼WAN口信息，拨号失败，我就重启了一下光猫与路由器，等了几分钟，指示灯还是黄色，看了眼光猫的PON灯常亮，也就代表着光纤没问题，我思考了一会
+登录光猫后台决定上光猫后台看看，将路由器的IP改为静态IP，改为了192.168.1.x，这样子相当于临时搭建了一座桥，方便进入光猫后台查看各项信息，刚开始我没发现问题，原因是刚睡醒有点不太清醒，导致略过一些信息。当时我就疑惑了，没问题吗？ 不可能！经验告诉我，一定是在光猫这边的问题，我仔仔细细看了一遍，发现除了光纤的收发值有点小异常，在该项下面显眼的写着ITMS未注册，经验告诉我，问题就是这个了
+知识科普我来科普一下，ITMS是光猫的一个远程管理系统功能，专门用于运营商的远程管理，调整配置，监控链路状态等功能，ITMS未注册意味着光猫无法与远程管理系统通信，导致触发了一些规则，光猫在ITMS未注册状态下，会触发本地的数据面策略锁，拒绝转发所有去往Internet方向的数据帧。怎么解决的呢？我的解决方法如下：将网络链路从桥接改为了路由模式，这一步是让光猫与机房重新通信获取一个新的ITMS配置与新的地址租期，这样子相当于重置了地址租期，然后再改回桥接让路由器进行拨号上网。
+原理总结总结一下：注意哦，改模式前建议先把当前配置页面截图，避免误操作后忘记原参数哦。桥接模式下，光猫的管理进程会因CPU空闲而被系统调度器“冷冻”，导致ITMS心跳丢失。恰好与DHCP租期和OLT会话超时同步。切换至路由模式强制唤醒了TR-069进程并触发了ITMS重新注册，改回桥接后保留了新的租期状态，从而避开了原故障窗口。问题解决啦，希望本次凌晨三点爬起来的网络运维，能给你们带来一点有用的经验
+]]></content>
+      <tags>
+        <tag>网络运维</tag>
+        <tag>光猫</tag>
+        <tag>桥接</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>BOC Debit Card Guide 2026: 无业状态成功申请中行社保卡金融账户实录</title>
+    <url>/post/get-boc-debit-card/</url>
+    <content><![CDATA[
+💡 阅读提示与免责声明：本文仅为作者 2026 年在无业状态下申请中国银行（BOC）社保卡金融账户的个人经历分享，不构成任何业务办理指导。银行政策与社保规定因地而异且随时可能调整，不保证他人能成功复刻。办理前请务必致电当地中国银行（95566）或社保局确认最新政策。据此操作，风险自担。
+
+
+背景：无业状态下的开卡需求分享一下我今年在无业状态下，尝试申请中国银行借记卡的真实经历。
+最初，我直接前往了一家中行线下网点，向前台工作人员如实说明了我目前的工作情况与家庭住址等信息，以配合银行进行 KYC（了解你的客户）身份审查。我非常理解并支持这一流程，这不仅是银行合规的要求，更是为了保障我们的资金安全，从源头上防范电信网络诈骗。
+然而，由于我目前处于无业状态，无法提供常规的工资流水与社保缴费记录，最终未能通过该网点针对普通借记卡的尽职调查（KYC）审核，开卡申请被婉拒。
+转折：通过“社保卡金融功能”曲线开卡在普通借记卡申请受阻后，我进行了进一步了解。作为正常参保人员（已缴纳居民医保），我了解到：带有金融功能的第三代社保卡，其开卡审核逻辑与普通借记卡有所不同。只要具备真实的参保身份，就可以通过正规渠道申请。
+于是，我转变了思路，通过本市官方的“人社服务”平台（APP&#x2F;小程序），在线提交了中行社保卡的申领请求。整个过程非常顺畅，仅需上传必要的个人身份信息进行核验。
+实操：线下网点即时制卡与激活提交线上申请后，我很快收到了通知短信。短信内容提示：请携带本人身份证，前往中国银行支持“即时制卡”的网点进行实体卡制作与激活。
+我查询了地图，发现之前去过的那家网点恰好支持该业务。再次进入网点后，流程非常高效：
+
+向前台工作人员说明来意（已线上申请社保卡，需线下制卡激活）。
+在柜台出示身份证，工作人员核对信息后，现场完成了社保卡的物理制卡。
+随后，工作人员同步为我激活了该卡的金融账户功能，并指导我设置了密码。
+
+至此，我顺利拥有了第一张中国银行借记卡（社保卡金融账户），可用于日常的转账、消费等金融活动。
+
+⚖️ 完整免责声明 (Full Disclaimer)
+内容性质：本文所有内容均基于作者（2026年）的个人真实经历与主观总结，仅供个人经验分享与交流参考。
+非专业建议：本文不构成任何性质的金融、法律、行政或业务办理指导。作者并非中国银行或社会保障部门的工作人员，不具备相关专业资质。
+政策时效与地域差异：银行业务规则（如开卡审核标准、尽职调查尺度）及社保卡申领政策具有极强的时效性和地域性。各地社保局及中国银行各分支机构的具体执行标准和政策可能会随时调整。本文所述流程及结果不代表普遍情况，也不保证其他读者能够完全复刻相同结果。
+风险自担：读者在参考本文内容进行任何业务办理前，务必自行向当地社会保障部门或中国银行官方客服（95566）及具体网点进行核实。因参考本文内容而导致的任何业务办理失败、时间延误、经济损失或其他不良后果，作者不承担任何直接或间接的法律责任。
+非官方立场：本文提及的“中国银行（BOC）”及相关社保业务，仅为客观描述个人经历，不代表任何官方立场，亦与相关机构无利益关联。
+
+]]></content>
+      <tags>
+        <tag>BOC</tag>
+        <tag>中国银行</tag>
+        <tag>社保卡</tag>
+        <tag>金融科普</tag>
+        <tag>日常分享</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hexo博客搭建指南</title>
+    <url>/post/hexo-blog-setup-guide/</url>
+    <content><![CDATA[本小站也运行了1.8年，659天了，是时候介绍一下我的博客是怎么搭建的，为什么选这个框架了。
+建站初衷选择搭建博客是因为我想要一个属于自己的空间，记录一下生活琐事与学习时的笔记并分享一些我踩过的坑与解决办法。
+初探wordpress重量级框架的烦恼刚开始我选择的是本地服务器加wordpress博客框架，简称WP，但是WP的搭建过程比较复杂，首先下载WP的框架加MYSQL数据库，然后配置PHP环境，最后设置域名解析与端口映射，整个配置过程花了我 2 个小时。完成后我发现了一个奇怪的问题：通过域名访问时，会被强制带上端口号，导致访问报错。排查后发现是重定向配置的问题，修改 NGINX 配置文件后得以解决。虽然本地访问 WP 后台一切正常，但切换到域名访问时依然很慢，甚至偶尔打不开。后面我就查询了一下Cloudflare tunnel的相关文档，发现 Tunnel 虽然好用，但配合本地运行沉重的 WordPress（PHP+MySQL）会导致资源占用过高且动态内容难以缓存，索性放弃了 WP，开始寻找一些轻量级的博客框架，最好是静态的。
+邂逅HEXO经过关键词搜索，我找到了hexo,经过上手使用还挺不错，hexo是一个静态博客框架，使用nodejs开发的，安装起来也很简单，配置也很简单，最重要的是它是静态的，不需要数据库支持，直接生成静态文件就可以了。
+部署到github pages只不过呢后面我追求更快的速度和不想维护服务器就看到了hexo可以部署到github pages上面，我顿时一喜：太好了！于是我根据相关教程配置了github的上传插件与配置文件，成功部署到了github pages上面，只不过这个方案还是存在弊端，就是访问速度不太稳定，会不定时的阻断，我查了相关文档配置上了CF的CDN服务，解决了这个问题，稳定了访问速度，经过一段时间使用，发现好像速度还是不太满意，我就在想了，这难道是极限了吗？我发现CF有很多功能我都没有用上，其中提升速度最强的功能就是缓存规则，这个功能是让访问的资源存在CF的全球众多CDN中，保证了资源的访问速度，只不过如果将文章也长时间缓存的话，文章更新后就不能及时看到新文章了，所以我就只配置了图片与一些大文件的长缓存，再把图片压缩成webp格式，既保证了速度也能及时看见新文章，将访问速度从平均8s的加载降低到了平均2.7s,提升了5.3s,这个速度已经是现有条件的最好选择了，好啦本次搭建与优化就到这里啦！
+结语顺便一提我用的主题是solitude哦，如果各位朋友还有什么问题可以发到我邮箱(mail@delishahk.com)哦，我会及时回复并解决问题哒，谢谢阅读
+]]></content>
+      <tags>
+        <tag>笔记</tag>
+        <tag>hexo</tag>
+        <tag>cloudflare</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>天下苦官方 Sitemap 插件久矣！一个好用的Hexo Sitemap精细插件</title>
+    <url>/post/hexo-custom-sitemap-plugin/</url>
+    <content><![CDATA[天下苦官方地图插件(Sitemap)久矣！为什么这么说呢？官方插件主打“收罗万物”、讲究通用，零配置就能用，但代价是把不该收录的页面也塞了进去。听我细细道来。先拿我自己的一个场景说起吧
+我的场景之前我只想着有一个Sitemap文件让爬虫知道我的网站Sitemap就好啦，后面登录搜索引擎的管理后台时发现收到了几个警告，警告内容为：“在网站上的爬取能力有限”我就在想了我的博客文章就十几篇，为什么抓取能力有限呢？我就开始排查首先肯定是看看爬虫首选的Sitemap文件，不看不要紧，一看吓一跳呢！十几篇的文章得出一百多条的链接，里面主要是tag，categories什么的，全部收录进去了。我开始尝试通过AI去查询文档，看看有没有办法去禁止收录这些页面，得到了tag: false这个设置项，设置完成后，再看一眼Sitemap文件，文件大小没变内容当然也没变。官方并没有这个变量，看到这一幕就在想有没有其他插件有我想要的功能？查找了一通，都不太满意，主要是自由度不够，我就想自己其实是与大肥鱼一起开发怎么样？会不会好一点？说干就干   
+解决方案经过与大肥鱼协助，耗费了一些时间就做出来了！主要有哪些功能呢？首先肯定是最重要的兼容原先的Sitemap配置并新增tags，categories，这两个为布尔值控制是否收录到Sitemap，这样子就不用出现一堆非文章啦。但是考虑到可能出现想收录其他路径与外部URL到Sitemap中，我便添加了extra_urls字段，支持自定义路径与外部URL哦就像这样子：
+extra_urls:  - /tag  - /404.html
+当然除了添加还有排除，通过exclude字段，示例如下哦：
+exclude:  - /tag  - /404.html
+还有一个功能！Sitemap分片，这个功能是为了避免Sitemap文件太大做的一个功能，通过sitemap_index控制，false关闭true开启，默认是关闭哒。当开启时需要配置一个分片url数量，通过sitemap_index_size字段，接受1–50000输入。
+sitemap:  path: sitemap.xml  sitemap_index: true  sitemap_index_size: 5000
+用完之后sitemap回归到了我的文章数对应的十几条URL数量啦，主打一个自由与精细化!感兴趣的话可以去看看哦，项目地址与中文项目介绍写出来啦，点击就可以去看看啦，截至文章发布时间来说，版本稳定在1.0.6，后续会继续跟进更新哒，以适配更新的hexo版本，欢迎使用然后给我提建议的呀。后面附上示例代码：
+sitemap:  # 总开关，false 则完全不生成 Sitemap  status: true  # Sitemap 输出路径（开启分片后，此文件为索引文件）  path: sitemap.xml  # 是否收录常规页面（首页、关于页等非文章页）  rel: true  # 是否收录标签页 —— 关闭，避免标签页泛滥  tags: false  # 是否收录分类页 —— 关闭，避免分类页稀释权重  categories: false  # 排除规则：排除分页、归档页、404 等低价值页面  # 规则说明：  #   /page      → 排除整个 /page 路径及其下所有内容（如 /page/2/、/page/3/）  #   /archives  → 排除整个归档路径  #   /404.html  → 最后一段带扩展名，仅排除这一个文件  exclude:    - /page    - /archives    - /404.html  # 额外收录：显式添加到 Sitemap 中的路径、文件或站外完整 URL  # 注意：extra_urls 中的条目不受 exclude 规则影响，会强制收录  extra_urls:    - /about/    - /links/    - https://example.com/important-external-page  # 开启 Sitemap 分片，避免单文件过大  sitemap_index: true  # 每个分片文件包含的最大 URL 数，范围 1–50000  # 越界或非数字会输出 WARN 并回退为 5000  sitemap_index_size: 200
+示例生成文件如下：
+sitemap.xml        ← 索引文件，指向下面各分片sitemap-1.xml      ← 第 1–200 条 URLsitemap-2.xml      ← 第 201–400 条 URLsitemap-3.xml      ← ...]]></content>
+      <tags>
+        <tag>Hexo插件</tag>
+        <tag>Sitemap</tag>
+        <tag>Hexo</tag>
+        <tag>站点地图</tag>
+        <tag>SEO</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>2026新规改革后的低压电工实操科目一/第一项笔记</title>
     <url>/post/lv-electrician-2026-subject-1-task-1/</url>
     <content><![CDATA[记录一下2026新规改革后的低压电工笔记吧，本文是科目一的第一项中的笔记，本文仅个人考场记录，具体以当地题库、培训机构和考官要求为准
@@ -3019,6 +3019,22 @@ area 1 + vlink-peer 对方Router ID（在两端ABR上配置）
         <tag>实操科目一</tag>
         <tag>low-voltage-electrician</tag>
         <tag>practical-exam-subject-1</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>你想查询WHOIS？这是我的RDAP方案</title>
+    <url>/post/rdap-whois-api/</url>
+    <content><![CDATA[既然你点击了这篇文章，肯定是对标题内容感兴趣的吧！让我给你介绍一下，我是怎么搭建RDAP以及为什么搭建。
+事情起因是我在给AI发布查询域名有效期以及域名信息的时候，总感觉差点意思，我就在想要不要自己搭建一个whois查询API呢？我就开始寻找一些支持无服务器部署的项目，因为服务器的成本是一笔不小的支出，所以才寻找相关项目绝对不是因为没钱，嘿嘿,后面经过在github一顿翻找，找到了jakejarvis的rdapper项目，该项目支持RDAP与whois双支持，但是无服务器部署不支持whois，所以只要支持RDAP查询的域名都能查询，除了一些小众域名与一些国家级域名(ccTLD)不支持外都可以！RDAP现支持**1000+**域名后缀，不支持后缀示例如下：.de（德国）、.cn（中国）、.us（美国）、.jp（日本）、.it（意大利）、.es（西班牙）、.mx（墨西哥），可以期待一下，后续应该支持的。
+讲了这么多是时候解释我的API地址啦，API介绍页是https://whoiscx.delishahk.com,该介绍页支持输入域名与URL查询，高级玩家可以试试API调用，我来介绍一下API格式https://whoiscx.delishahk.com/api/?whois=查询的域名或URL，返回的数据如下：
+你还真希望我贴一长串的数据啊？麻烦去介绍页看看吧，嘿嘿，我选用cloudflare workers作为运行底座，实现高缓存加高可用，保证每次调用实现99%可用，你是不是想问：为什么不是100%？因为免费版套餐有次数限制呀，希望不要被恶意刷取吧，好啦该API是公益免费，不收费的哦，欢迎使用呀！后续会跟着RDAP更新的，希望RDAP能够支持更多域名，如果能支持所有域名就最好啦。
+]]></content>
+      <tags>
+        <tag>域名</tag>
+        <tag>日常分享</tag>
+        <tag>RDAP</tag>
+        <tag>whois</tag>
+        <tag>闲聊</tag>
       </tags>
   </entry>
   <entry>
@@ -3151,22 +3167,6 @@ Cookie 的 Domain 作用域检查
         <tag>CD</tag>
         <tag>CD机</tag>
         <tag>光驱</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>2026年度总结｜生活还得继续 -挽着红月缓缓走</title>
-    <url>/post/2026-year-end-review/</url>
-    <content><![CDATA[不知不觉2026年已经到了尾声，是时候进行一次年度总结了。今年我的生活多多少少有了一些改变，从2025懵懵懂懂的少年变成了成熟一点的大人，懂得了不必去与别人争吵一个所谓的胜利。同时也祝贺本域名成为了一个两岁的小朋友！祝贺她！happy！   
-本博客为什么没有2025年总结呢？那是因为博客从2025年的7月才发布第一篇所谓的文章，到了25年年底才发布2篇文章，嘿嘿，整整两篇欸！所以总结的话也好像没什么内容值得总结啦，好啦好啦2025我们就略过啦，回到2026的年度总结。在2026的刚开年我发布了第一篇情感文章感兴趣可以去看看哦,文章标题《一场事先宣告的退场：当爱已成侦察》文章链接：https://rinai.top/post/0000010/，当然文章主角各有评判，留给大家想象啦。文章真是一个跌宕起伏的故事呢，这里我就不过多展开啦。
-过了差不多一个月，生活迎来了一次变动，我开始了汽车维修，好像当初修的车是思域，故障是无故漏电，后面经过我的一番排查也是解决啦，文章链接：https://rinai.top/post/0000008/。后面接着分享了一些生活琐事，直到后面我遇到了一个绝区零妄想天使同好组织《妄想天使后援会》,开启了一段同好之间的美好时光，为妄想天使三小只进行线下大屏进行应援活动，我呢就负责制作指引他们去打卡的线上地图，方便梦想家们进行线下打卡。 
-我负责将打卡点位进行编码与地图框架进行配合，也是安安稳稳的度过了一段美好时光呢。感兴趣可以去看看哦https://aodfans.com/map,妄想天使2026的生贺都已经完成了哦。地图数据都是生贺当天的，活动已经结束啦，注意不要跑空哦。  
-好啦好啦，不知不觉就讲了这么多了，又过了一段时间，生活发生了一点点小小的变化，工作也是消失了但是这也是一个新的起点，这也引出了我的另一篇文章《在无业状态申请中行社保卡》,那是我失业后不就去申请的社保卡过程，也不是一帆风顺吧….     
-由于在找工作与兼顾学习，我的更新频率也不是很高吧，基本是月更这样子，在2026年总计发布33篇文章，祝愿我们能够在今年剩下的时间与新的一年的生活变得更加幸福、更加一帆风顺，不再有这么多挫折，在这里提前祝福，新年快乐！
-]]></content>
-      <tags>
-        <tag>年度总结</tag>
-        <tag>年度回顾</tag>
-        <tag>2026</tag>
       </tags>
   </entry>
 </search>
