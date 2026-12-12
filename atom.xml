@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, 挽着红月缓缓走</rights>
   <subtitle>一个技术情感博客</subtitle>
   <title>挽着红月缓缓走</title>
-  <updated>2026-11-15T09:27:10.138Z</updated>
+  <updated>2026-12-12T13:01:01.900Z</updated>
+  <entry>
+    <author>
+      <name>挽着红月缓缓走</name>
+    </author>
+    <category term="随记" scheme="https://rinai.top/tags/%E9%9A%8F%E8%AE%B0/"/>
+    <category term="日记" scheme="https://rinai.top/tags/%E6%97%A5%E8%AE%B0/"/>
+    <content>
+      <![CDATA[<p><img src="https://delishahk.com/img/bh3_001.webp" alt="锤子比喊声快" /></p>
+失业半个月后找到新工作，远赴三四百公里上岗。原以为能坚持，直到一把锤子从二楼平台坠落在我刚刚站的位置——我决定离职了。]]>
+    </content>
+    <id>https://rinai.top/post/heard-the-hammer-first/</id>
+    <link href="https://rinai.top/post/heard-the-hammer-first/" rel="alternate"/>
+    <link href="https://delishahk.com/img/bh3_001.webp" rel="enclosure" type="image/webp"/>
+    <published>2026-12-12T08:58:56.000Z</published>
+    <summary>失业半个月后找到新工作，远赴三四百公里上岗。原以为能坚持，直到一把锤子从二楼平台坠落在我刚刚站的位置——我决定离职了。</summary>
+    <title>锤子比喊声快</title>
+    <updated>2026-12-12T13:01:01.900Z</updated>
+  </entry>
   <entry>
     <author>
       <name>挽着红月缓缓走</name>
@@ -401,25 +419,6 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
     <published>2026-07-07T02:34:44.000Z</published>
     <summary>一步步解决VS2022报错RC22103的方法</summary>
     <title>VS2022报错RC22103解决方法</title>
-    <updated>2026-10-12T15:53:30.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>挽着红月缓缓走</name>
-    </author>
-    <category term="阿里云" scheme="https://rinai.top/tags/%E9%98%BF%E9%87%8C%E4%BA%91/"/>
-    <category term="ESA" scheme="https://rinai.top/tags/ESA/"/>
-    <category term="CDN" scheme="https://rinai.top/tags/CDN/"/>
-    <content>
-      <![CDATA[<p><img src="https://delishahk.com/img/bh3rd(6).webp" alt="阿里云ESA与阿里云CDN使用体验" /></p>
-这篇文章分享了我在使用阿里云ESA和阿里云CDN的体验，包括性能、稳定性等方面的评价。]]>
-    </content>
-    <id>https://rinai.top/post/0000000000018/</id>
-    <link href="https://rinai.top/post/0000000000018/" rel="alternate"/>
-    <link href="https://delishahk.com/img/bh3rd(6).webp" rel="enclosure" type="image/webp"/>
-    <published>2026-06-21T09:07:34.000Z</published>
-    <summary>这篇文章分享了我在使用阿里云ESA和阿里云CDN的体验，包括性能、稳定性等方面的评价。</summary>
-    <title>阿里云ESA与阿里云CDN使用体验</title>
     <updated>2026-10-12T15:53:30.000Z</updated>
   </entry>
 </feed>

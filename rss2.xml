@@ -6,9 +6,23 @@
     <description>一个技术情感博客</description>
     <language>zh-CN</language>
     <copyright>All rights reserved 2026, 挽着红月缓缓走</copyright>
-    <lastBuildDate>Sun, 15 Nov 2026 09:27:10 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 13:01:01 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://rinai.top/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>锤子比喊声快</title>
+      <link>https://rinai.top/post/heard-the-hammer-first/</link>
+      <description>失业半个月后找到新工作，远赴三四百公里上岗。原以为能坚持，直到一把锤子从二楼平台坠落在我刚刚站的位置——我决定离职了。</description>
+      <author>挽着红月缓缓走</author>
+      <category domain="https://rinai.top/tags/%E9%9A%8F%E8%AE%B0/">随记</category>
+      <category domain="https://rinai.top/tags/%E6%97%A5%E8%AE%B0/">日记</category>
+      <enclosure url="https://delishahk.com/img/bh3_001.webp" type="image/webp"/>
+      <pubDate>Sat, 12 Dec 2026 08:58:56 GMT</pubDate>
+      <content:encoded>
+        <![CDATA[<p><img src="https://delishahk.com/img/bh3_001.webp" alt="锤子比喊声快" /></p>
+失业半个月后找到新工作，远赴三四百公里上岗。原以为能坚持，直到一把锤子从二楼平台坠落在我刚刚站的位置——我决定离职了。]]>
+      </content:encoded>
+    </item>
     <item>
       <title>2026年度总结｜生活还得继续 -挽着红月缓缓走</title>
       <link>https://rinai.top/post/2026-year-end-review/</link>
@@ -323,21 +337,6 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <content:encoded>
         <![CDATA[<p><img src="https://delishahk.com/img/dls02_2.webp" alt="VS2022报错RC22103解决方法" /></p>
 一步步解决VS2022报错RC22103的方法]]>
-      </content:encoded>
-    </item>
-    <item>
-      <title>阿里云ESA与阿里云CDN使用体验</title>
-      <link>https://rinai.top/post/0000000000018/</link>
-      <description>这篇文章分享了我在使用阿里云ESA和阿里云CDN的体验，包括性能、稳定性等方面的评价。</description>
-      <author>挽着红月缓缓走</author>
-      <category domain="https://rinai.top/tags/%E9%98%BF%E9%87%8C%E4%BA%91/">阿里云</category>
-      <category domain="https://rinai.top/tags/ESA/">ESA</category>
-      <category domain="https://rinai.top/tags/CDN/">CDN</category>
-      <enclosure url="https://delishahk.com/img/bh3rd(6).webp" type="image/webp"/>
-      <pubDate>Sun, 21 Jun 2026 09:07:34 GMT</pubDate>
-      <content:encoded>
-        <![CDATA[<p><img src="https://delishahk.com/img/bh3rd(6).webp" alt="阿里云ESA与阿里云CDN使用体验" /></p>
-这篇文章分享了我在使用阿里云ESA和阿里云CDN的体验，包括性能、稳定性等方面的评价。]]>
       </content:encoded>
     </item>
   </channel>
