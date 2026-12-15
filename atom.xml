@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, 挽着红月缓缓走</rights>
   <subtitle>一个技术情感博客</subtitle>
   <title>挽着红月缓缓走</title>
-  <updated>2026-12-12T13:01:01.900Z</updated>
+  <updated>2026-12-15T13:50:32.761Z</updated>
+  <entry>
+    <author>
+      <name>挽着红月缓缓走</name>
+    </author>
+    <category term="随记" scheme="https://rinai.top/tags/%E9%9A%8F%E8%AE%B0/"/>
+    <category term="日记" scheme="https://rinai.top/tags/%E6%97%A5%E8%AE%B0/"/>
+    <content>
+      <![CDATA[<p><img src="https://delishahk.com/img/ys001.webp" alt="夜班、梯子、橘子" /></p>
+夜班时帮业主抬梯子换灯泡，被追到电梯口搭车、硬送橘子的一件小事，收获了满满的成就感。]]>
+    </content>
+    <id>https://rinai.top/post/ladder-light-and-oranges/</id>
+    <link href="https://rinai.top/post/ladder-light-and-oranges/" rel="alternate"/>
+    <link href="https://delishahk.com/img/ys001.webp" rel="enclosure" type="image/webp"/>
+    <published>2026-12-15T12:29:02.000Z</published>
+    <summary>夜班时帮业主抬梯子换灯泡，被追到电梯口搭车、硬送橘子的一件小事，收获了满满的成就感。</summary>
+    <title>夜班、梯子、橘子</title>
+    <updated>2026-12-15T13:50:32.761Z</updated>
+  </entry>
   <entry>
     <author>
       <name>挽着红月缓缓走</name>
@@ -398,27 +416,6 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
     <published>2026-07-26T16:28:27.000Z</published>
     <summary>本文详细解释了STP生成树协议中根桥选取机制以及如何防环路，适合各位想了解STP生成树协议的读者</summary>
     <title>STP生成树协议笔记</title>
-    <updated>2026-10-12T15:53:30.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>挽着红月缓缓走</name>
-    </author>
-    <category term="Visual Studio" scheme="https://rinai.top/tags/Visual-Studio/"/>
-    <category term="C++" scheme="https://rinai.top/tags/C/"/>
-    <category term="开发" scheme="https://rinai.top/tags/%E5%BC%80%E5%8F%91/"/>
-    <category term="vs2022" scheme="https://rinai.top/tags/vs2022/"/>
-    <category term="报错" scheme="https://rinai.top/tags/%E6%8A%A5%E9%94%99/"/>
-    <content>
-      <![CDATA[<p><img src="https://delishahk.com/img/dls02_2.webp" alt="VS2022报错RC22103解决方法" /></p>
-一步步解决VS2022报错RC22103的方法]]>
-    </content>
-    <id>https://rinai.top/post/0000000019/</id>
-    <link href="https://rinai.top/post/0000000019/" rel="alternate"/>
-    <link href="https://delishahk.com/img/dls02_2.webp" rel="enclosure" type="image/webp"/>
-    <published>2026-07-07T02:34:44.000Z</published>
-    <summary>一步步解决VS2022报错RC22103的方法</summary>
-    <title>VS2022报错RC22103解决方法</title>
     <updated>2026-10-12T15:53:30.000Z</updated>
   </entry>
 </feed>

@@ -6,9 +6,23 @@
     <description>一个技术情感博客</description>
     <language>zh-CN</language>
     <copyright>All rights reserved 2026, 挽着红月缓缓走</copyright>
-    <lastBuildDate>Sat, 12 Dec 2026 13:01:01 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 13:50:32 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://rinai.top/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>夜班、梯子、橘子</title>
+      <link>https://rinai.top/post/ladder-light-and-oranges/</link>
+      <description>夜班时帮业主抬梯子换灯泡，被追到电梯口搭车、硬送橘子的一件小事，收获了满满的成就感。</description>
+      <author>挽着红月缓缓走</author>
+      <category domain="https://rinai.top/tags/%E9%9A%8F%E8%AE%B0/">随记</category>
+      <category domain="https://rinai.top/tags/%E6%97%A5%E8%AE%B0/">日记</category>
+      <enclosure url="https://delishahk.com/img/ys001.webp" type="image/webp"/>
+      <pubDate>Tue, 15 Dec 2026 12:29:02 GMT</pubDate>
+      <content:encoded>
+        <![CDATA[<p><img src="https://delishahk.com/img/ys001.webp" alt="夜班、梯子、橘子" /></p>
+夜班时帮业主抬梯子换灯泡，被追到电梯口搭车、硬送橘子的一件小事，收获了满满的成就感。]]>
+      </content:encoded>
+    </item>
     <item>
       <title>锤子比喊声快</title>
       <link>https://rinai.top/post/heard-the-hammer-first/</link>
@@ -320,23 +334,6 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <content:encoded>
         <![CDATA[<p><img src="https://delishahk.com/img/dls02_2.webp" alt="STP生成树协议笔记" /></p>
 本文详细解释了STP生成树协议中根桥选取机制以及如何防环路，适合各位想了解STP生成树协议的读者]]>
-      </content:encoded>
-    </item>
-    <item>
-      <title>VS2022报错RC22103解决方法</title>
-      <link>https://rinai.top/post/0000000019/</link>
-      <description>一步步解决VS2022报错RC22103的方法</description>
-      <author>挽着红月缓缓走</author>
-      <category domain="https://rinai.top/tags/Visual-Studio/">Visual Studio</category>
-      <category domain="https://rinai.top/tags/C/">C++</category>
-      <category domain="https://rinai.top/tags/%E5%BC%80%E5%8F%91/">开发</category>
-      <category domain="https://rinai.top/tags/vs2022/">vs2022</category>
-      <category domain="https://rinai.top/tags/%E6%8A%A5%E9%94%99/">报错</category>
-      <enclosure url="https://delishahk.com/img/dls02_2.webp" type="image/webp"/>
-      <pubDate>Tue, 07 Jul 2026 02:34:44 GMT</pubDate>
-      <content:encoded>
-        <![CDATA[<p><img src="https://delishahk.com/img/dls02_2.webp" alt="VS2022报错RC22103解决方法" /></p>
-一步步解决VS2022报错RC22103的方法]]>
       </content:encoded>
     </item>
   </channel>
