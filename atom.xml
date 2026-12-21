@@ -262,8 +262,8 @@ Hexo 官方 Sitemap 插件暴力收录标签页、分类页，十几篇文章生
       <![CDATA[<p><img src="https://delishahk.com/img/ys001.webp" alt="友链界面大更新！" /></p>
 描述了友链界面更新的原因与更新的内容]]>
     </content>
-    <id>https://rinai.top/post/0000000027/</id>
-    <link href="https://rinai.top/post/0000000027/" rel="alternate"/>
+    <id>https://rinai.top/post/blogroll-redesign-ai-assisted-background/</id>
+    <link href="https://rinai.top/post/blogroll-redesign-ai-assisted-background/" rel="alternate"/>
     <link href="https://delishahk.com/img/ys001.webp" rel="enclosure" type="image/webp"/>
     <published>2026-08-24T11:31:53.000Z</published>
     <summary>描述了友链界面更新的原因与更新的内容</summary>
@@ -283,8 +283,8 @@ Hexo 官方 Sitemap 插件暴力收录标签页、分类页，十几篇文章生
       <![CDATA[<p><img src="https://delishahk.com/img/dls_047.webp" alt="OSPF之重分发、默认路由注入与虚链路（高级特性与综合排障）" /></p>
 OSPF 第五阶段实验笔记，讲解重分发、默认路由注入与虚链路配置与排错，适用于多协议互通与非骨干区域连通场景。]]>
     </content>
-    <id>https://rinai.top/post/000000026/</id>
-    <link href="https://rinai.top/post/000000026/" rel="alternate"/>
+    <id>https://rinai.top/post/ospf-redistribution-default-route-virtual-link/</id>
+    <link href="https://rinai.top/post/ospf-redistribution-default-route-virtual-link/" rel="alternate"/>
     <link href="https://delishahk.com/img/dls_047.webp" rel="enclosure" type="image/webp"/>
     <published>2026-08-07T16:11:42.000Z</published>
     <summary>OSPF 第五阶段实验笔记，讲解重分发、默认路由注入与虚链路配置与排错，适用于多协议互通与非骨干区域连通场景。</summary>
@@ -304,8 +304,8 @@ OSPF 第五阶段实验笔记，讲解重分发、默认路由注入与虚链路
       <![CDATA[<p><img src="https://delishahk.com/img/dls_070.webp" alt="OSPF之认证与路由汇总" /></p>
 OSPF 第四阶段实验笔记，包含认证配置、ABR/ASBR 汇总和排错思路，适用于多区域网络优化。]]>
     </content>
-    <id>https://rinai.top/post/0000000025/</id>
-    <link href="https://rinai.top/post/0000000025/" rel="alternate"/>
+    <id>https://rinai.top/post/ospf-authentication-and-route-summarization/</id>
+    <link href="https://rinai.top/post/ospf-authentication-and-route-summarization/" rel="alternate"/>
     <link href="https://delishahk.com/img/dls_070.webp" rel="enclosure" type="image/webp"/>
     <published>2026-08-07T12:01:12.000Z</published>
     <summary>OSPF 第四阶段实验笔记，包含认证配置、ABR/ASBR 汇总和排错思路，适用于多区域网络优化。</summary>
@@ -325,8 +325,8 @@ OSPF 第四阶段实验笔记，包含认证配置、ABR/ASBR 汇总和排错思
       <![CDATA[<p><img src="https://delishahk.com/img/1999(13).webp" alt="OSPF之特殊路由与路由优化" /></p>
 OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由优化与常见排错，帮助你把末节区域路由表压缩到最小并安全引入外部路由。]]>
     </content>
-    <id>https://rinai.top/post/000000024/</id>
-    <link href="https://rinai.top/post/000000024/" rel="alternate"/>
+    <id>https://rinai.top/post/ospf-advanced-routing-and-optimization/</id>
+    <link href="https://rinai.top/post/ospf-advanced-routing-and-optimization/" rel="alternate"/>
     <link href="https://delishahk.com/img/1999(13).webp" rel="enclosure" type="image/webp"/>
     <published>2026-08-03T04:44:51.000Z</published>
     <summary>OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由优化与常见排错，帮助你把末节区域路由表压缩到最小并安全引入外部路由。</summary>
@@ -346,8 +346,8 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <![CDATA[<p><img src="https://delishahk.com/img/1999(8).webp" alt="OSPF之LSA与LSDB" /></p>
 面向网络运维的 OSPF 指南：理解 LSA/LSDB 与区域间路由（O vs O IA），并给出配置示例与排错流程。]]>
     </content>
-    <id>https://rinai.top/post/000000023/</id>
-    <link href="https://rinai.top/post/000000023/" rel="alternate"/>
+    <id>https://rinai.top/post/ospf-lsa-types-and-lsdb-synchronization/</id>
+    <link href="https://rinai.top/post/ospf-lsa-types-and-lsdb-synchronization/" rel="alternate"/>
     <link href="https://delishahk.com/img/1999(8).webp" rel="enclosure" type="image/webp"/>
     <published>2026-08-01T07:14:13.000Z</published>
     <summary>面向网络运维的 OSPF 指南：理解 LSA/LSDB 与区域间路由（O vs O IA），并给出配置示例与排错流程。</summary>
@@ -366,8 +366,8 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <![CDATA[<p><img src="https://delishahk.com/img/bh3rd(3).webp" alt="OSPF之建立邻居教程" /></p>
 本文讲解华为路由器直连运行 OSPF 建立邻居关系的配置流程，包括接口地址、OSPF 进程与 Area 宣告，以及常见排障思路]]>
     </content>
-    <id>https://rinai.top/post/000000022/</id>
-    <link href="https://rinai.top/post/000000022/" rel="alternate"/>
+    <id>https://rinai.top/post/ospf-neighbor-adjacency-tutorial/</id>
+    <link href="https://rinai.top/post/ospf-neighbor-adjacency-tutorial/" rel="alternate"/>
     <link href="https://delishahk.com/img/bh3rd(3).webp" rel="enclosure" type="image/webp"/>
     <published>2026-07-31T03:09:45.000Z</published>
     <summary>本文讲解华为路由器直连运行 OSPF 建立邻居关系的配置流程，包括接口地址、OSPF 进程与 Area 宣告，以及常见排障思路</summary>
@@ -388,8 +388,8 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <![CDATA[<p><img src="https://delishahk.com/img/zzz(11).webp" alt="STP教程之display stp命令详解" /></p>
 华为交换机 display stp 输出解析，逐项说明 CIST 全局信息、端口角色、BPDU 和拓扑变化，帮助理解 MSTP 生成树状态。]]>
     </content>
-    <id>https://rinai.top/post/0000000021/</id>
-    <link href="https://rinai.top/post/0000000021/" rel="alternate"/>
+    <id>https://rinai.top/post/STP-Tutorial-A-Detailed-Explanation-of-the%20display%20stp-Command/</id>
+    <link href="https://rinai.top/post/STP-Tutorial-A-Detailed-Explanation-of-the%20display%20stp-Command/" rel="alternate"/>
     <link href="https://delishahk.com/img/zzz(11).webp" rel="enclosure" type="image/webp"/>
     <published>2026-07-28T09:14:40.000Z</published>
     <summary>华为交换机 display stp 输出解析，逐项说明 CIST 全局信息、端口角色、BPDU 和拓扑变化，帮助理解 MSTP 生成树状态。</summary>
@@ -410,8 +410,8 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <![CDATA[<p><img src="https://delishahk.com/img/dls02_2.webp" alt="STP生成树协议笔记" /></p>
 本文详细解释了STP生成树协议中根桥选取机制以及如何防环路，适合各位想了解STP生成树协议的读者]]>
     </content>
-    <id>https://rinai.top/post/000000020/</id>
-    <link href="https://rinai.top/post/000000020/" rel="alternate"/>
+    <id>https://rinai.top/post/STP-Spanning-Tree-Protocol-Notes/</id>
+    <link href="https://rinai.top/post/STP-Spanning-Tree-Protocol-Notes/" rel="alternate"/>
     <link href="https://delishahk.com/img/dls02_2.webp" rel="enclosure" type="image/webp"/>
     <published>2026-07-26T16:28:27.000Z</published>
     <summary>本文详细解释了STP生成树协议中根桥选取机制以及如何防环路，适合各位想了解STP生成树协议的读者</summary>
