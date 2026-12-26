@@ -137,9 +137,9 @@ Hexo 官方 Sitemap 插件暴力收录标签页、分类页，十几篇文章生
       <link>https://rinai.top/post/ITMS/</link>
       <description>本文记录了一次半夜断网的光猫运维记录，从路由器重启到网线排查，再到光猫后台查看链路状态再进行维护</description>
       <author>挽着红月缓缓走</author>
-      <category domain="https://rinai.top/tags/%E7%BD%91%E7%BB%9C%E8%BF%90%E7%BB%B4/">网络运维</category>
       <category domain="https://rinai.top/tags/%E5%85%89%E7%8C%AB/">光猫</category>
       <category domain="https://rinai.top/tags/%E6%A1%A5%E6%8E%A5/">桥接</category>
+      <category domain="https://rinai.top/tags/%E7%BD%91%E7%BB%9C%E8%BF%90%E7%BB%B4/">网络运维</category>
       <enclosure url="https://delishahk.com/img/bh3_001.webp" type="image/webp"/>
       <pubDate>Mon, 07 Sep 2026 20:11:03 GMT</pubDate>
       <content:encoded>
@@ -307,10 +307,10 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <author>挽着红月缓缓走</author>
       <category domain="https://rinai.top/tags/%E7%BD%91%E7%BB%9C%E8%BF%90%E7%BB%B4/">网络运维</category>
       <category domain="https://rinai.top/tags/%E7%AC%94%E8%AE%B0/">笔记</category>
+      <category domain="https://rinai.top/tags/%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/">生成树协议</category>
       <category domain="https://rinai.top/tags/%E4%BA%A4%E6%8D%A2%E6%9C%BA/">交换机</category>
       <category domain="https://rinai.top/tags/STP/">STP</category>
       <category domain="https://rinai.top/tags/MSTP/">MSTP</category>
-      <category domain="https://rinai.top/tags/%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/">生成树协议</category>
       <enclosure url="https://delishahk.com/img/zzz(11).webp" type="image/webp"/>
       <pubDate>Tue, 28 Jul 2026 09:14:40 GMT</pubDate>
       <content:encoded>
@@ -325,10 +325,10 @@ OSPF 特殊区域实战：详解 Stub、Totally Stub、NSSA 的配置、路由�
       <author>挽着红月缓缓走</author>
       <category domain="https://rinai.top/tags/%E7%BD%91%E7%BB%9C%E8%BF%90%E7%BB%B4/">网络运维</category>
       <category domain="https://rinai.top/tags/%E7%AC%94%E8%AE%B0/">笔记</category>
-      <category domain="https://rinai.top/tags/%E4%BA%A4%E6%8D%A2%E6%9C%BA/">交换机</category>
-      <category domain="https://rinai.top/tags/STP/">STP</category>
       <category domain="https://rinai.top/tags/%E7%94%9F%E6%88%90%E6%A0%91%E5%8D%8F%E8%AE%AE/">生成树协议</category>
       <category domain="https://rinai.top/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/">故障排查</category>
+      <category domain="https://rinai.top/tags/%E4%BA%A4%E6%8D%A2%E6%9C%BA/">交换机</category>
+      <category domain="https://rinai.top/tags/STP/">STP</category>
       <enclosure url="https://delishahk.com/img/dls02_2.webp" type="image/webp"/>
       <pubDate>Sun, 26 Jul 2026 16:28:27 GMT</pubDate>
       <content:encoded>
